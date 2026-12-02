@@ -57,10 +57,16 @@ class Base(unittest.TestCase):
                      patch.object(pd, 'verify_pin')):
             item.start()
             self.addCleanup(item.stop)
-        pd.project('demo', self.repo)
+        pd.project('demo', self.repo, profile='STRICT')  # the certified behaviour: every change is reviewed
         for scope in ('consult', 'develop'):
             pd.authorize('demo', scope, pd.authorize('demo', scope)['confirm_code'])
         pd.note('demo', 'request', 'La somma deve sommare.')
+
+    def set_profile(self, profile):
+        """The owner's decision: lowering a project's rigor needs the owner's code."""
+        out = pd.project('demo', profile=profile)
+        if isinstance(out, dict) and out.get('needs_owner'):
+            pd.project('demo', profile=profile, confirm=out['confirm_code'])
 
     def fake_call(self, folder, role, provider, prompt, model, effort, output_schema=None):
         self.prompts.append(prompt)

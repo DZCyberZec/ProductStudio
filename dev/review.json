@@ -1,0 +1,8 @@
+{
+  "packet_chars": 400000,
+  "log_tail_green": 6000,
+  "log_tail_red": 20000,
+  "delta_diff_chars": 15000,
+  "summarize_only": ["package-lock.json", "yarn.lock", "pnpm-lock.yaml", "poetry.lock", "uv.lock", "Cargo.lock",
+                     "Gemfile.lock", "go.sum", "composer.lock", "*.min.js", "*.min.css", "*.map"]
+}

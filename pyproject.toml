@@ -1,6 +1,6 @@
 [project]
 name = "productstudio"
-version = "0.1.0"
+version = "0.2.0a1"  # tag v0.2.0-experimental.1
 description = "ProductLab (verified research) and ProductDev (gated S/M development) as agent skills"
 requires-python = ">=3.9"
 dependencies = ["jsonschema>=4"]

@@ -1,0 +1,65 @@
+{
+  "product": "notes",
+  "base": "main",
+  "plan": "c-001",
+  "profile": "BALANCED",
+  "parallel": {"max_workers": 2},
+  "mandate": {
+    "perimeter": {
+      "storage": "Save and load notes as a JSON file in a folder given by the caller",
+      "render": "Format a list of notes as plain text",
+      "cli": "A command-line entry point that uses storage and render"
+    },
+    "budget": {"gpt_calls": 9, "increments": 3}
+  },
+  "integration": {
+    "tests": [["python3", "-m", "unittest", "discover", "-s", "tests", "-t", "."]],
+    "ui": null
+  },
+  "increments": [
+    {
+      "id": "storage",
+      "scope": "storage",
+      "title": "JSON note storage",
+      "request": "Notes can be saved to and loaded from a JSON file.",
+      "brief": "Add notes/storage with save(path, notes) and load(path). A note is a dict with 'id' and 'text'. A missing file loads as an empty list. Do not touch other packages.",
+      "criteria": [
+        "save then load returns the same list of notes.",
+        "Loading a missing file returns an empty list.",
+        "Invalid JSON raises a clear error instead of returning partial data."
+      ],
+      "tests": [["python3", "-m", "unittest", "discover", "-s", "tests/storage", "-t", "."]],
+      "owns": ["notes/storage/**", "tests/storage/**"],
+      "contract": "notes.storage.save(path, notes) and notes.storage.load(path) -> list[dict]"
+    },
+    {
+      "id": "render",
+      "scope": "render",
+      "title": "Plain-text rendering",
+      "request": "A list of notes can be shown as readable text.",
+      "brief": "Add notes/render with render(notes) -> str, one line per note as '<id>: <text>'. An empty list renders as 'No notes.'. Do not touch other packages.",
+      "criteria": [
+        "Each note appears on its own line as '<id>: <text>'.",
+        "An empty list renders as 'No notes.'."
+      ],
+      "tests": [["python3", "-m", "unittest", "discover", "-s", "tests/render", "-t", "."]],
+      "owns": ["notes/render/**", "tests/render/**"],
+      "contract": "notes.render.render(notes) -> str"
+    },
+    {
+      "id": "cli",
+      "scope": "cli",
+      "title": "Command-line entry point",
+      "request": "A user can list notes from the command line.",
+      "brief": "Add notes/cli with main(argv) that loads notes from a path argument using notes.storage and prints notes.render output. Use the contracts of the storage and render increments.",
+      "criteria": [
+        "main([path]) prints the rendered notes and returns 0.",
+        "A missing path argument prints a usage message and returns 2."
+      ],
+      "tests": [["python3", "-m", "unittest", "discover", "-s", "tests/cli", "-t", "."]],
+      "needs": ["storage", "render"],
+      "owns": ["notes/cli/**", "tests/cli/**"],
+      "contract": "notes.cli.main(argv) -> int"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "default": "BALANCED",
+  "profiles": {
+    "FAST": {"review": "on_request_or_critical", "corrections": 1, "carry": false, "debt": true,
+             "effort": {"strategy": "high", "plan": {"ordinary": "medium", "complex": "high"}, "review": "medium"}},
+    "BALANCED": {"review": "elevated_or_critical", "corrections": 2, "carry": true, "debt": true,
+                 "effort": {"strategy": "high", "plan": {"ordinary": "medium", "complex": "high"}, "review": "medium"}},
+    "STRICT": {"review": "always", "corrections": 2, "carry": false, "debt": false,
+               "effort": {"strategy": "high", "plan": {"ordinary": "high", "complex": "high"}, "review": "high"}}
+  },
+  "parallel": {"max_workers": 2},
+  "wide_review_patterns": ["*.lock", "package.json", "package-lock.json", "pyproject.toml", "requirements*.txt", "setup.cfg", "Cargo.toml",
+                           "go.mod", "Gemfile", "composer.json", "*.toml", "*.yaml", "*.yml", "*.ini", "*.cfg", "*.env", ".env*",
+                           "Dockerfile*", "*.proto", "openapi*", "schema.*", "conftest.py", "*migration*", "*migrations/*"]
+}

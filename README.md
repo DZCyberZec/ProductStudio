@@ -1,4 +1,6 @@
-# ProductStudio
+# ProductStudio (experimental branch)
+
+> **Experimental Preview branch.** This branch adds ProductDev level L (a whole product, parallel workers, FAST/BALANCED/STRICT profiles). **Level L did not pass its complete live test and is not certified.** Read [docs/experimental-level-l.md](docs/experimental-level-l.md) before using it. The stable release is the `main` branch (`v0.1.0`).
 
 ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)
 ![Python: 3.13 tested](https://img.shields.io/badge/python-3.13%20tested-blue)

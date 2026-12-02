@@ -1,6 +1,7 @@
 # ProductStudio documentation
+- **Experimental branch:** [experimental-level-l.md](experimental-level-l.md) describes level L, its status and its limits.
 
-ProductStudio is an open source project by [CyberZec](https://cyberzec.it), licensed under Apache-2.0. This is the documentation of the **Stable** release (v0.1.0). The experimental level L is documented on the `experimental` branch only.
+ProductStudio is an open source project by [CyberZec](https://cyberzec.it), licensed under Apache-2.0. This branch documents the **Stable** release (v0.1.0) plus the **Experimental** level L (not certified): see [experimental-level-l.md](experimental-level-l.md).
 
 | Topic | Page |
 |---|---|

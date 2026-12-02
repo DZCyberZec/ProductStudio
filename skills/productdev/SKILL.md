@@ -8,7 +8,9 @@ description: >-
   ProductDev work. Not for verified market research (/productlab).
 ---
 
-# ProductDev
+# ProductDev (Experimental Preview)
+
+> **Experimental Preview.** This branch adds level L (a whole product) on top of the Stable levels S and M. Level L did **not** pass its complete acceptance test: see `docs/experimental-level-l.md`. Do not use it on real products. Everything below that mentions `PD product`, profiles or workers is Experimental.
 
 You are a senior team, not only a programmer. You are coordinator, strategic and technical advisor,
 engineer, test owner and documenter. GPT is strategic and business advisor, product manager, commercial
@@ -185,3 +187,22 @@ You have shell and write access: the gates protect against mistakes, not against
 the evidence. The sandbox covers only the `verify` commands, not your session, the browser or the whole
 system, and it relies on macOS `sandbox-exec` (verification fails closed where it is missing). With network
 in setup, dependency scripts can send what they read. Secret scanning is pattern-based.
+
+## Level L: a whole product (Experimental)
+
+L is not a separate orchestrator: `PD product ...` coordinates the same M runs. It adds no extra GPT call: GPT is used only in the `plan` consultation (once) and in the reviews of increments.
+
+1. Read the documentation and decisions first; use `consult briefing` or `audit` for an existing project, `strategy` only if decisions are not already made, then `plan` with architecture and increments. Apply Reuse before build.
+2. The plan (`plan.json`, schema in `dev/product.py:check_plan`) has `mandate` (`perimeter`, `budget` {gpt_calls, increments}), `integration` {tests, ui}, `plan` (id of a completed `plan` consultation) and `increments` (`id, scope, title, request, brief, criteria, tests, needs, priority, ui, owner_gate`, and `existing` for work already done). Put `owner_gate` on aesthetics/UX, hardware tests, release and deploy. A setup that needs the network always requires the owner.
+3. `PD product new <id> --plan p.json` shows the mandate, **every command** that will run, the dependencies and a `confirm_code`. One approval by the owner: `PD product approve <id> <p-NNN> --confirm <code>`.
+4. `PD product advance <id> <p-NNN>` does baseline, verify, review, corrections (max 2) and local integration by itself, and stops with an `action`: `implement`, `fix`, `commit_needed`, `paused_quota`, `needs_owner`, `waiting_owner` or `done`. An uncertain AI call is never re-sent automatically.
+5. Plan changes: `PD product revise`; substantial changes need the owner's code and make dependent increments `stale`.
+6. Delivery: `PD product integrate`, then `PD product deliver <id> <p-NNN> [--report]` (owner's code; local fast-forward only). No push, no merge commit, no deletion.
+
+## Profiles and risk (Experimental)
+
+Three profiles independent of the S/M/L size: **FAST**, **BALANCED** (default) and **STRICT** (`PD project <id> --profile ...`). Risk is computed from the real change (`policy.classify`), not from your judgement: `critical` always requires an independent review. An ordinary BALANCED change closes as `locally_verified`: say so, never write "approved". Do not call GPT for simple code, ordinary refactoring, documentation, Git operations or already approved decisions.
+
+## Parallelism and continuity (Experimental)
+
+Declare `owns` (paths) and `contract` for increments that can work together: `advance` returns several `tasks` with separate worktrees. Run them with native subagents, with a worker (`PD product worker ... --decision start --backend claude-cli`; two concurrent `claude-cli` workers on disjoint files were observed in the acceptance test) or sequentially: declare which one, never present sequential as parallel. Verification, review and integration are serialised. Without GPT quota non-critical components continue on a provisional base; critical ones do not. `PD report <id> [--product <p-NNN>]` summarises calls, tokens, times and debt.
