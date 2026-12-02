@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+.env
+.env.*
+*.key
+*.pem
+.DS_Store
+# local installation manifest and local engine state
+.install-manifest
+ops/runtime/
+ops/runs/
+ops/evidence/
+dev/evidence/
+projects/*/runs/
+projects/*/.installation/
+memory-export/

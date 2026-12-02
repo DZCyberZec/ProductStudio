@@ -1,0 +1,45 @@
+{
+  "type": "object",
+  "properties": {
+    "briefing": {
+      "type": "string",
+      "minLength": 1
+    },
+    "work": {
+      "type": "object",
+      "properties": {
+        "objective": {
+          "type": "string",
+          "minLength": 1
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "stop_conditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "objective",
+        "steps",
+        "stop_conditions"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "briefing",
+    "work"
+  ],
+  "additionalProperties": false
+}

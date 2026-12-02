@@ -1,0 +1,25 @@
+{
+  "interface_version": 1,
+  "files": {
+    "ops/bridge.py": "76846ef409373019095266d110cec2999a88a0f80129e782042447cfed2c7028",
+    "ops/gates.py": "060ef6e5bb4685a314eb7e38231c57ecc121623d2bfac75dbd2f946c7b795b41",
+    "ops/runner.py": "08a96ef99f4a52d3887a39d2f58dfb13c37833fb96ec74674c70e7033c47c6a0",
+    "ops/timeouts.json": "6ce5fbb9729410343465aebe7778b165ee62d89636929a3b0f5376275c72e4b4",
+    "ops/agent-instructions.md": "f55272e82ff567d06a40d833763ddfad4bfd0d386e0afddc2f45e166adf5d72c",
+    "ops/schemas/review-role.json": "688b5c556a7c535df2b9c61d66cffa4f87fe3e0bccb54282c1afb17726c9305e",
+    "dev/browser.py": "89c5177fce7e8eae2f09dc5e29cfca60e19a0414e39199ea6ea9b8ad3af61bc1",
+    "dev/core.py": "eaaca1da4629da0b65491787f83c6fc5b8b050a61de71753ec13de196197bee3",
+    "dev/productdev.py": "88c016e325764f1a3bc738a86809f3761e0d46476b2d8643a928d597bc8293a7",
+    "dev/prompts/audit.md": "9870f7a4c1414051e94c581cf778524bda02acc9c3d7b210964caa03819d1794",
+    "dev/prompts/briefing.md": "b602564aa08e8bfe058eef4e4f0514db9ad113a94e96fc76c551bce08e0d3b7f",
+    "dev/prompts/identity.md": "3921fa0dbdc591d913c6a2a6f94b34aa2613ec68c85ec6289b2bde7f29b77a42",
+    "dev/prompts/plan.md": "bef4d3fcdaff3f21d707ca7b417a171750a911ef759032ba9e3e7b26f011cd6c",
+    "dev/prompts/strategy.md": "b79ad5c7a403c42a0d68a6c420944f98568d9e630a64bdeb558fe7716acbe7b1",
+    "dev/safety.py": "f1512c70ddd3be73f6074aa45b77cf032f5fc48fa1dd9f353d63ac9d27e10762",
+    "dev/schemas/consult.json": "3a6afb97b3f667d04fcc292fbdf1f19335c4f9aae8f332de913cc0e02d81c48e",
+    "dev/test_browser.py": "00caab59f1adc4a9714f81a1e8c3eeeb9c4ec67c1a8dbff29176a56a15aa437d",
+    "dev/test_context.py": "9fac598a19542f31cefb5848e467d976d9d10d61ba6d6571bb8924f9a8a70d41",
+    "dev/test_productdev.py": "7b213a91dedd232295a98672d0bdfa784323061229de0f24683bcaf4b57a370c",
+    "skills/productdev/SKILL.md": "e81e1a629dafa19aa57479f35887a0007190e49b74055c119033dbdb862d5677"
+  }
+}

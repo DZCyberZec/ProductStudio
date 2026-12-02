@@ -1,0 +1,1 @@
+add() returns the wrong result. Fix it without changing the public API.

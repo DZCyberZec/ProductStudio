@@ -1,0 +1,12 @@
+{
+  "name": "Demo: market for reusable coffee cups",
+  "request": "Give me a short, sourced overview of the market for reusable takeaway coffee cups in one European country: what customers choose between, how the offers are priced, and what the open questions are.",
+  "criteria": [
+    "The report names at least three distinct product approaches (for example owned reusable cups, deposit-and-return schemes, café-provided cups) with a verifiable public source for each.",
+    "Price points quoted in the report are traceable to a source URL, or are explicitly marked as missing data.",
+    "Facts, estimates and hypotheses are labelled separately, and gaps in the evidence are listed rather than filled.",
+    "The report ends with a proposal (GO, NO-GO or NEED MORE EVIDENCE) and states that it authorizes no development or spending."
+  ],
+  "brief_text": "# Demo brief: reusable coffee cups\n\nThis is a synthetic exercise about a neutral topic. It does not describe a real company or product.\n\n## Scope\nOne European country chosen by the researcher and declared in the report. Consumer-facing takeaway coffee only.\n\n## Out of scope\nManufacturing, regulation in detail, any contact with companies, any purchase.\n\n## Done when\nThe four criteria are met and every cited page was actually opened.\n",
+  "budget": {}
+}

@@ -1,0 +1,24 @@
+{
+  "authorized": "owner: timeout per ruolo, indicatore, ripresa controllata; validazione per singola fonte con feedback e recupero (opzione A); pagine complete al revisore e riapertura della ricerca dai rilievi (opzione A su R1)",
+  "reason": "Cambiano attesa, indicatore, ripresa dei checkpoint e validazione delle fonti per singola voce. Nel pipeline di ricerca cambiano il prompt di esecuzione (URL solo da fonti accettate, blocco correttivo) e quello del revisore (controllo delle affermazioni commerciali). I prompt sintetici e del benchmark, permessi, argomenti CLI, schemi, regole protette e criteri sono invariati. Solo le visite http:// a host pubblici non invalidano piu l output; ogni URL nel testo deve avere una fonte accettata. Il revisore di ricerca riceve le pagine verificate complete in un blocco dati separato; i rilievi di una revisione respinta possono riaprire la ricerca entro max_corrections, conservando gli originali; una revisione già respinta non si ripete con lo stesso input. review_accepts, criteri, schemi e prompt sintetici invariati.",
+  "verified_by": [
+    "test_timeouts",
+    "test_bridge",
+    "test_pipeline",
+    "test_runner",
+    "test_gates",
+    "test_import_proof",
+    "test_contracts",
+    "test_sources",
+    "web-sources replay offline"
+  ],
+  "files": {
+    "ops/bridge.py": "145af5c03282fef0f47abfc6def71ef91708106d7b79133ee55b71d7bbb8f2ee",
+    "ops/runner.py": "a9d0f63a1a3e9d601ddce8afb60a2a39eea4275575b368de8089a399bcd94596",
+    "ops/timeouts.json": "6ce5fbb9729410343465aebe7778b165ee62d89636929a3b0f5376275c72e4b4",
+    "ops/test_timeouts.py": "90a7930372d84cd4d56dc9165603f85eeb269fc275e5948a89c7b4b6666a1b81",
+    "ops/sources.py": "b3e32a3d31819b9f6b849fb256db2b656186f2b71da454cd54a78d5149c43ee9",
+    "ops/test_sources.py": "18740dbbbae37a0aad08dc91ea8ef97f3601d1dca4c4e7a1861bc36a221de4b3",
+    "ops/test_pipeline.py": "d1010574e9243eb3ee05a0d765d5ac2c08286a2886633a738fe6af0b73554d1b"
+  }
+}

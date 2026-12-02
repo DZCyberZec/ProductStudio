@@ -1,0 +1,35 @@
+{
+  "version": 3,
+  "project_order": ["project-alpha", "project-beta"],
+  "install_scope": "local installation of the engine",
+  "allowed_product_phase": "research_only_after_setup_and_user_start",
+  "max_corrections": 2,
+  "max_corrections_scope": "total_per_result",
+  "review_acceptance": {
+    "completed": "ACCEPT, every criterion passed, no findings",
+    "completed_with_notes": "ACCEPT, every criterion passed, only findings with severity low and blocking_reason none",
+    "blocked_or_corrected": "anything else, including any mandatory requirement, insufficient evidence or security finding",
+    "non_blocking_findings_stay_in_final_document": true
+  },
+  "max_parallel_runs_per_project": 1,
+  "openai_paid_api_allowed": false,
+  "anthropic_api_budget_usd": 0,
+  "extra_spend_budget_usd": 0,
+  "allow_external_contact": false,
+  "allow_publication": false,
+  "allow_global_config_changes_without_approval": false,
+  "allow_permission_bypass": false,
+  "strategy_modes": ["official_chatgpt_plan_if_verified", "codex_explicit_fallback"],
+  "require_independent_review": true,
+  "require_technical_and_strategy_pass": true,
+  "obsidian_export_only": true,
+  "productdev": {
+    "scope": "development only in repositories authorized one by one through the skill",
+    "global_write_authorization": false,
+    "state_directory": "~/.productdev",
+    "levels": ["S", "M"],
+    "max_corrections_per_increment": 2,
+    "max_review_calls_per_increment": 3,
+    "publication_or_deploy_without_approval": false
+  }
+}

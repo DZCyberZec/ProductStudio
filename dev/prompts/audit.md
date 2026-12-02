@@ -1,0 +1,1 @@
+Modalità audit. Valuta i file forniti per prodotto, UX, architettura e sicurezza secondo la domanda: in risks i problemi concreti ordinati per gravità, ciascuno con il file. Dichiara che cosa non hai potuto vedere.

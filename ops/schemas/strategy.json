@@ -1,0 +1,62 @@
+{
+  "type": "object",
+  "properties": {
+    "briefing": {
+      "type": "string"
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "GO",
+        "NO_GO",
+        "INSUFFICIENT_DATA"
+      ]
+    },
+    "rationale": {
+      "type": "string"
+    },
+    "next_task": {
+      "type": "object",
+      "properties": {
+        "objective": {
+          "type": "string"
+        },
+        "allowed_actions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "criteria": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "stop_conditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "objective",
+        "allowed_actions",
+        "criteria",
+        "stop_conditions"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "briefing",
+    "decision",
+    "rationale",
+    "next_task"
+  ],
+  "additionalProperties": false
+}

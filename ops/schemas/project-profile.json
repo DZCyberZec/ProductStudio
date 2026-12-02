@@ -1,0 +1,155 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profile_version",
+    "id",
+    "name",
+    "workflow",
+    "brief",
+    "request",
+    "criteria",
+    "context_files",
+    "authorizations",
+    "budget"
+  ],
+  "properties": {
+    "profile_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,40}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "workflow": {
+      "const": "research"
+    },
+    "brief": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,60}\\.md$"
+    },
+    "request": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 4000
+    },
+    "criteria": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^C[1-9]$"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 1000
+          }
+        }
+      }
+    },
+    "context_files": {
+      "type": "array",
+      "maxItems": 5,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,60}\\.md$"
+      }
+    },
+    "authorizations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "web_research",
+        "paid_api",
+        "extra_spend_usd",
+        "external_contact",
+        "publication",
+        "development",
+        "outside_workspace"
+      ],
+      "properties": {
+        "web_research": {
+          "const": true
+        },
+        "paid_api": {
+          "const": false
+        },
+        "extra_spend_usd": {
+          "const": 0
+        },
+        "external_contact": {
+          "const": false
+        },
+        "publication": {
+          "const": false
+        },
+        "development": {
+          "const": false
+        },
+        "outside_workspace": {
+          "const": false
+        }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "web_calls_research",
+        "web_calls_correction",
+        "web_calls_hard_per_call",
+        "web_calls_total",
+        "model_calls",
+        "total_tokens"
+      ],
+      "properties": {
+        "web_calls_research": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 40
+        },
+        "web_calls_correction": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "web_calls_hard_per_call": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60
+        },
+        "web_calls_total": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 90
+        },
+        "model_calls": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 10
+        },
+        "total_tokens": {
+          "type": "integer",
+          "minimum": 100000,
+          "maximum": 3000000
+        }
+      }
+    }
+  }
+}

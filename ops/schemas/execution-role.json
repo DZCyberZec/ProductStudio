@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "properties": {
+    "artifact": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "artifact"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Demo: strategic evaluation of a fictional product",
+  "request": "Evaluate whether a fictional product, 'PlantPal' (a mobile app that reminds people when to water houseplants), is worth building as a paid subscription. I want alternatives, risks and a clear threshold for deciding.",
+  "criteria": [
+    "The evaluation compares at least three alternatives, including a free or low-cost web option and 'do not build', on their trade-offs.",
+    "Every market or pricing claim is tied to a verified source, or is labelled as an assumption with the reason it matters.",
+    "The report states a decision threshold: which evidence would justify a pilot and which would justify stopping.",
+    "Risks (commercial, technical, privacy) are listed with an owner-facing consequence for each.",
+    "The proposal is advisory only and explicitly authorizes no development, spending or publication."
+  ],
+  "brief_text": "# Demo brief: PlantPal\n\nPlantPal is invented for this example. There is no real product, customer or market data behind it.\n\n## Scope\nA strategic evaluation based on public sources about houseplant-care apps and subscription pricing in general.\n\n## Out of scope\nBuilding anything, contacting anyone, choosing a technology stack.\n\n## Done when\nThe five criteria are met by the independent review.\n",
+  "budget": {"web_calls_research": 25, "web_calls_correction": 10, "web_calls_hard_per_call": 35, "web_calls_total": 50, "total_tokens": 2000000}
+}

@@ -1,0 +1,16 @@
+{
+  "request": "add() returns the wrong result. Fix it without changing the public API.",
+  "level": "S",
+  "brief": "Bug fix in calc/ops.py: add(a, b) must return a + b. Out of scope: any other file, new dependencies, test changes other than adding a regression test if useful.",
+  "criteria": [
+    "add(2, 3) returns 5 and add(-2, -3) returns -5.",
+    "The public API (calc.add) keeps its name and signature.",
+    "The existing tests pass and no test was weakened or removed."
+  ],
+  "setup": [],
+  "setup_network": false,
+  "tests": [["python3", "-m", "unittest", "discover", "-s", "tests", "-t", "."]],
+  "base": "main",
+  "plan": null,
+  "ui": null
+}
