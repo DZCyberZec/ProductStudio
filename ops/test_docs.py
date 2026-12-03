@@ -9,7 +9,7 @@ UNIVERSAL = ('tests/governance/AGENTS.md', 'tests/governance/CLAUDE.md', 'tests/
              'tests/governance/studio/STRATEGY.md', 'skills/productlab/SKILL.md')
 
 
-METODI = ('strategy', 'market-intelligence', 'marketing-sales', 'finance')
+METODI = ('strategy', 'market-intelligence', 'marketing-sales', 'finance', 'channels', 'customer-behavior')
 
 
 class Docs(unittest.TestCase):

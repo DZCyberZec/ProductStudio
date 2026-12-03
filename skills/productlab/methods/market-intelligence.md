@@ -32,8 +32,8 @@ weakest; use it to find vocabulary and objections, not to size the market.
 - Segment by **need and behavior** (urgency, frequency, alternatives used, budget, who decides), not by invented
   demographics. A segment is useful if it can be reached through a channel and has a different reason to buy.
 - The persona is a synthesis of who chooses and who uses, with: job to be done, current frustration, what would convince them, objections, where
-  they look for information. In B2B distinguish user, decision maker, payer, blocker.
-- Pick a narrow starting segment where the need is most acute and reachable; the others are expansion.
+  they look for information. Distinguish user, decision maker, payer, blocker (consumers too: see `channels.md`).
+- Choose where to start by comparing a few segments on need, reach and ability to pay; narrow or broad depends on resources and market (see `strategy.md`).
 - Do not invent persona details (age, hobbies) that change no decision.
 
 Worked example (invented figures). Three segments for a scheduling tool, scored 1-5 (5 = best) on pain, reachability and willingness to pay, weights 40/30/30:
@@ -41,22 +41,27 @@ solo practitioners 4/5/2 → 3.7; small practices of 3-10 people 5/4/4 → 4.4; 
 (20/50/30) the scores become 3.9, 4.2 and 3.0. The small practices stay first under both weightings; the order of the other two is fragile, so do not
 build a story on it. The numbers are judgments and say so.
 
-## Keyword research, intent and trends
-- **Intent**: informational (understand), navigational (find a brand), commercial (compare), transactional (buy).
-  A page that does not answer the intent of the search neither ranks nor converts.
-- Search volume is an **indicator of interest and vocabulary**, not paid demand: use it to estimate order of
-  magnitude, customer language, seasonality, growth or decline; state that it is a proxy.
-- Suggested cost per click and any commercial terms signal the market value perceived by advertisers.
-- Trends (seasonality, growth) are read over several years and across several synonymous terms; an isolated peak is not a trend.
-- For non-English-speaking markets search in the customers' language, do not translate English terms.
+## Keywords and intent (a clue, not the centre)
+Search volume shows interest and customers' vocabulary, not paid demand; intent (informational, commercial, transactional) says what a searcher wants and whether a page fits. Read trends over several years and synonyms, in the customers' language.
+
+## Evidence status
+Say what kind of thing each relevant statement is:
+- **Observed fact**: seen on a page you read, with URL, access date and who asserts it ("the vendor's pricing page, accessed 3 Dec, lists €29").
+- **Inference**: what you conclude from facts, with the step shown. **Hypothesis**: not yet supported; say what would test it.
+- **Not observed is not absent.** A search that finds nothing proves only that you did not find it. Write "not observed on [pages checked] on [date]": "no willingness-to-pay data
+  observed on the three review sites and two forums checked on 3 Dec" is a limit; "consumers do not pay" is a claim that needs proof of absence (a market where prices were looked for and none exist).
+  Do not discard an option because evidence is missing; it stays open, marked unverified.
+- **Snippet or summary = clue; page read = evidence.** Never write "read in full" if you read an excerpt; say what part you saw.
+- **Source not accessible** (paywall, block, error): look for lawful alternatives (the official text on another domain, the issuing institution's own document, a dated legal or sector analysis (treated as reported, not primary)), state the limit,
+  keep conditional only the conclusions that source touches, and continue the other directions.
+- Link each material claim to its source, so a reader can trace it.
 
 ## Competitor analysis
 - **Map**: direct (same customer and same solution), indirect (same problem, different solution), substitutes (another
   way of solving it, including doing it in-house or not doing it at all).
 - **A useful table** for each: who they target, what they promise, price and price structure, acquisition channel, declared
   strengths, weaknesses reported by users, size signals (employees, funding, financial statements, reviews).
-- **What to look at in a competitor**: pricing page and changes over time, documentation and changelog (where
-  they invest), job postings (direction), reviews and support replies, posts and ads (message and channel).
+- **Look at**: pricing page and its changes, changelog (where they invest), job postings, reviews and support replies, posts and ads. Note the date of each observation and whether it is official or reported.
 - **Reviews and unmet needs**: read the 1- to 3-star reviews and classify them into themes with counts; recurring
   themes are opportunities, isolated themes are noise. Distinguish a product defect from a segment defect (if the wrong
   customers buy it). Do not infer sales, share or revenue from downloads and reviews.
@@ -81,9 +86,7 @@ An informational web search in conversation and a structured search by the engin
 topic and does not bypass the gates of the latter (see the rule in `SKILL.md`).
 
 ## Mistakes to avoid
-A TAM from a single analyst figure; confusing interest with payment; mistaking the number of reviews for market share;
-sources without a date; copying a competitor's price without asking who its customer is; segmenting by what is easy to
-measure instead of by what decides the purchase.
+A TAM from one analyst figure; interest taken for payment; reviews taken for market share; sources without a date; absence of evidence read as absence; a competitor's price copied without asking who its customer is.
 
 ## What a result can look like
 In a complete analysis, usually (in a discussion, only what changes the decision): an estimated size with assumptions and range; 2-4 segments with need, urgency and hypothesized willingness to pay; 3-5 competitors with

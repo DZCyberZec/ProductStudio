@@ -25,8 +25,7 @@ Status of this component: the gates, schemas and budgets are covered by determin
 subscriptions, and it was only certified in the private installation this code comes from. In a fresh
 copy `PL doctor` reports `certified: false` until the owner runs and approves their own acceptance run.
 
-The engine is generic: no sector, project or priority is written into the code. The only fixtures are the historical acceptance ones.
-The engine's rules (`AGENTS.md`, `studio/`) are not loaded on their own in another project: they come from this skill.
+The engine is generic: no sector, project or priority is written into the code; the only fixtures are the acceptance ones. Its rules (`AGENTS.md`, `studio/`) are not loaded on their own in another project.
 
 ## Priorities
 When instructions pull in different directions, resolve them in this order. A lower level never reduces a higher one.
@@ -63,7 +62,9 @@ an authorization, a limit or an operational activity, never as a heading.
   retrieved context and only the constraints actually declared; explore alternatives, even very different ones; compare
   hypotheses, trade-offs, risks and opportunity cost; look for why your proposal might be wrong and which information would
   change it; recommend in proportion to the evidence, conditionally on the hypotheses you name.
-- Do not stop for what you find in memory or can replace with an explicit assumption; do not ask for what you already know.
+- Do not stop for what you find in memory or can replace with an explicit assumption; do not ask for what you already know. Develop what you can already develop before asking the owner
+  anything: a question is for what cannot be inferred and would change the analysis, never a substitute for the analysis and never a questionnaire at the end.
+- Evaluation criteria compare options; they are not conditions the owner must meet. Do not introduce deadlines, thresholds or requirements the owner has not declared.
 - An explicit yes is required instead for: a GPT call ceiling, research (see "Research that serves the decision"), budget
   extensions, external actions, spending, binding decisions. The ceiling of a consultation is set only when the topic is
   created and is not extended: a new topic to get around it, or a higher ceiling, only after an explicit yes.
@@ -81,14 +82,16 @@ a plan to do it and without asking the owner which deep dive to run. The techniq
 by reflex). If a file is missing, proceed with the common method and say so. They are not
 checklists: you choose, when pertinent, segmentation, TAM/SAM/SOM, demand analysis, keyword research, competitive intelligence,
 positioning, pricing, CAC/LTV and margins, funnel, distribution, go-to-market, internationalization or sensitivity analysis, and
-you take what changes the decision. The "what a result can look like" of each file applies to a complete analysis, not to a simple question.
+you take what changes the decision. Where a file describes what a result can look like, that applies to a complete analysis, not to a simple question.
 
 | If the question concerns… | Read | Path |
 |---|---|---|
 | directions, ideas, choice between options, competitive advantage, product strategy, reasoning with incomplete data | `methods/strategy.md` | `methods/strategy.md` |
 | market size, demand, segments, customers, keywords, competitors, reviews, unmet needs | `methods/market-intelligence.md` | `methods/market-intelligence.md` |
-| positioning, channels, funnel, growth, sales, partnerships, launch, new countries | `methods/marketing-sales.md` | `methods/marketing-sales.md` |
+| segmentation, positioning, the offer, value proposition, differentiation, monetization, retention, launch, new countries | `methods/marketing-sales.md` | `methods/marketing-sales.md` |
 | revenue, pricing, margins, CAC, LTV, churn, break-even, cash, scenarios, sensitivity | `methods/finance.md` | `methods/finance.md` |
+| how to reach customers: distribution, intermediaries, partners, communities, referral, sales, building a channel without a network | `methods/channels.md` | `methods/channels.md` |
+| why customers choose, needs and motivations, consumer or organizational buying, price perception, trust, brand | `methods/customer-behavior.md` | `methods/customer-behavior.md` |
 
 - **Generate before choosing**, when the owner is looking for directions or ideas: genuinely different options (by customer, revenue
   model, channel, asset), then the selection. Validation is needed when time or money must be committed, not in every conversation.
@@ -116,14 +119,22 @@ you take what changes the decision. The "what a result can look like" of each fi
   notes, and state that you did not verify on the web. No paid tool without an authorized spending ceiling.
 - **Evidence over volume.** The ceiling is a limit, not a target, and staying inside it is not the goal: the goal is to resolve the
   unknowns that would change the decision. Number of searches, pages or sources is never evidence of quality. Work like this:
-  1. Name the few unknowns that would really change the recommendation (a price, a size, a competitor's offer, a regulation).
+  1. Name the few unknowns that would really change the recommendation (a price, a size, a competitor's offer, a regulation), across the
+     different directions still open, not only the one you prefer.
   2. For each, choose the source that is authoritative for that fact (official page, register, statistics, primary document), not the
-     first search result.
-  3. Open the decisive pages and read the passage; a snippet or a summary is a lead, not evidence.
+     first search result. Search wide first (different angles, different options), then go deep where the decision turns.
+  3. Open the decisive pages and read the passage; a snippet or a summary is a lead, not evidence. Say which you read in full and which
+     only in part; never call a source consulted when you saw an excerpt.
   4. Verify decisive figures yourself, or check how a deterministic acquisition obtained them; do not repeat a figure you have not seen.
-  5. Record URL, access date, who asserts it and its limits (scope, year, sample, what it does not cover).
-  6. Let what you find change the hypotheses and open new options; stop when the decision no longer changes, or at the ceiling,
-     and say what remains unverified.
+  5. Record URL, access date, who asserts it and its limits (scope, year, sample, what it does not cover). Each material claim traces to its source.
+  6. Let what you learn change the next query and the hypotheses: new questions from what you found, new options that appeared, gaps
+     you can now name. Drop a direction that yields nothing, and say so.
+  7. When a source is not accessible, look for lawful alternatives (the issuing body's other publications, an official summary, a dated
+     analysis), state the limit, keep only the conclusions it affects conditional, and continue the other directions. Never bypass an access
+     restriction and never end the whole analysis for one missing fact.
+  8. **Not found is not negative.** No data on willingness to pay means "not found where I looked", and the option stays open with that gap named.
+     Asking the owner to retrieve information is the last step, after you have developed the alternatives you can.
+  9. Stop when the decision no longer changes, or at the ceiling, and say what remains unverified.
 - **Delegation does not widen the perimeter.** An unauthorized web research is not entrusted to a subagent, another tool or another
   model: the subagent has the same limits you have. An already authorized research can be delegated by passing the scope and the
   remaining budget, and its searches count against the budget. Subagents are not a way around an authorization.
@@ -131,7 +142,6 @@ you take what changes the decision. The "what a result can look like" of each fi
   light, inexpensive model is right for locating sources, searching local files, simple extractions and reading independent pages in
   parallel; it is not automatically responsible for market, financial, commercial or strategic analysis, nor for deciding which
   evidence is decisive. No permanent agent per competence. No automatic change of account, model or fallback.
-- **Traceable sources.** Every relevant piece of data you take from the web carries a URL, an access date and who asserts it (primary source or reported).
 - **Facts, reported, hypotheses.** When it matters for the decision, distinguish a verified fact (primary source), information reported by an
   unverified source, a hypothesis and a scenario (declared assumptions). Every relevant figure states its provenance, even only in
   natural language; the explicit label goes in the assumptions table, when there is one. In running text natural language is enough ("according to the
@@ -164,6 +174,7 @@ information. Do not infer skills from folder or project names; what you do not f
 If the profile is not enough: an explicit assumption or a single targeted question, and propose to the owner the text of a
 profile update. Do not write into the notes folder.
 
+- **Known sectors are not the default.** Generate options from the question; the owner's familiar sectors are one family among others, and a preference is never an absolute rule.
 - **Memory informs, it does not limit.** The owner's skills, relationships, resources and history are levers and context. A
   superseded decision or one in the "History" is not a constraint. If an option contradicts a decision still in force in its scope, present and evaluate it
   anyway, flag the contradiction in one line and put the question "does it still hold?" at the end, without waiting for the answer.
@@ -187,14 +198,12 @@ that does not need one.
 - `INSUFFICIENT_DATA` means that the evidence is not enough to conclude, not that the opportunity is negative.
 - `delivered_not_approved` and `delivered_unreviewed` are not validated results: the content serves as a lead to explore further,
   with provenance and status declared; its figures are never verified facts.
-- Every economic estimate shows assumptions and calculation model. Without data: declared hypothetical scenarios, or no number.
+- Every economic estimate shows assumptions and calculation model. Without data: declared hypothetical scenarios, or no number. Compare options with the same discipline and comparable
+  assumptions (an assumption that favors the option already preferred proves nothing), and keep revenue, margin, profit and cash apart.
 - Scores and criteria only with scale, meaning and degree of uncertainty declared; they are not objective measures.
 - Do not infer available customers, commercial access or regulatory qualifications from a professional collaboration.
-- Do not narrow the space of alternatives early: keep at least one genuinely different alternative (even "don't do it" or "wait").
 - A preliminary recommendation without research is useful if it stays conditional on the available hypotheses. Agreement between models
   is not proof.
-- Resolving the unknowns that decide the question is the objective; respecting a budget is only a constraint. Do not present an analysis
-  as sufficient because the budget was kept, nor extend the search because the budget is not used up.
 
 ## 0. Choose the mode from the request
 Start from the lightest one that solves the request; GPT only when its contribution is worth the call. If the request changes,
@@ -241,6 +250,8 @@ extensions, external actions, binding commercial decisions.
 strategist, market analyst designing the research plan, devil's advocate contesting a conclusion, generator of alternatives), consistently with `methods/`. No permanent agent per role and no mandatory
 call per area: the criteria and ceiling of this section apply. The engine already imposes on it not to invent data: for a role that produces figures ask for scenarios only from the inputs in `context`, with declared
 assumptions. A method file is not to be attached as an instruction; summarize in `context` the criteria that are needed.
+To contest a position, show it without naming whose it is and ask for the flaws, with an explicit outcome (keep it, or revise it and how): independent critique, not agreement. Do not
+require consensus; judge a critique by its substance, not by whether it followed the requested form. Ask GPT also to generate (options, angles, synergies), not only to judge what exists.
 
 **Before calling.** Write a substantial preliminary reasoning (`reasoning`), except when the value lies in the
 independent generation of alternatives: then leave `reasoning` and `alternatives` empty (optional fields), so GPT is not
@@ -254,6 +265,10 @@ uncertainties in `open_points`; `decisions` **only** if explicitly approved by t
 hypotheses); `attach` for the files to evaluate (copied into `inbox/`). The `question` asks for a precise contribution (generate, criticize,
 choose between criteria), not a confirmation. The registry cannot yet revoke a decision: if one already recorded is wrong or
 superseded, write it in `open_points` ("D2 superseded: reason") and tell the owner. The engine rejects texts that look like credentials.
+
+Every value is **text**, except `decisions` and `attach`, which are lists of text. Minimal valid example:
+`{"question": "...", "reason": "...", "context": "...", "open_points": "first doubt; second doubt"}`.
+A list of lines is accepted in `alternatives`, `reasoning` and `open_points`; anything else that is not text is rejected before any call.
 
 **Privacy.** Always pass an explicit `context` (if missing the engine resends the saved one). Before launching, reread everything that goes out: brief,
 content of the `attach` files, saved `context` and decisions already recorded (`PL consult <topic> --show`): no names of people, clients or companies, identifying references, confidential
@@ -284,7 +299,7 @@ resent on your own. One submission at a time per topic: a second start while one
 
 **After the answer.** Critically compare GPT's opinion with yours: where you agree, where you do not, and why. Contest it with
 reasons when you disagree, explain substantial disagreements to the owner and integrate a synthesis of your own, never GPT's text
-alone. It is an **unverified opinion** and agreement between models is not proof: report it that way. Update the `context` of the next
+alone: develop the strongest elements from both sides, including opportunities only one of you raised, instead of summarizing the answers. It is an **unverified opinion** and agreement between models is not proof: report it that way. Update the `context` of the next
 turn (state of the discussion, not the whole answer). GPT does not remember the ChatGPT chat, it sees only what the engine
 sends it. Do not ask the same question again: a second turn is made only with new information.
 

@@ -54,8 +54,8 @@
      "pattern": "never three out of habit"
     },
     {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "keep at least one genuinely different alternative"
+     "file": "skills/productlab/methods/strategy.md",
+     "pattern": "Consider the lateral moves"
     }
    ],
    "deterministic_tests": [],
@@ -463,7 +463,7 @@
     },
     {
      "file": "skills/productlab/SKILL.md",
-     "pattern": "a URL, an access date"
+     "pattern": "Record URL, access date"
     }
    ],
    "deterministic_tests": [],
@@ -613,7 +613,7 @@
     },
     {
      "file": "skills/productlab/SKILL.md",
-     "pattern": "respecting a budget is only a constraint"
+     "pattern": "The ceiling is a limit, not a target"
     }
    ],
    "deterministic_tests": [],

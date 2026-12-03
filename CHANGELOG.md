@@ -75,3 +75,10 @@ First public release. ProductLab is **alpha**; ProductDev Stable is **beta**.
 - `scripts/install_engine.py`: isolated installation (own clone, neutral governance, pin, `doctor` check, optional test workspace with skill `productlab-next`). No model call, never touches `~/.claude` or installed engines.
 - `templates/governance/`: neutral governance files, separate from any personal governance.
 - `memory.py` accepts English or Italian binding-decision headings.
+
+## 0.3.0 (professional revision after the first live evaluation)
+- Methods: `strategy.md` rewritten around an entrepreneurial lens, criteria that compare instead of gate, conversation craft; `marketing-sales.md` rewritten; new `channels.md` (building a commercial
+  channel without a network) and `customer-behavior.md`; `finance.md` compares scenarios on equal terms; `market-intelligence.md` separates observed, inferred and hypothesized evidence.
+- `SKILL.md`: adaptive research (follow-ups from findings, blocked sources, not-found is not negative), independent critique in consultations, develop before asking, known sectors are not the default.
+- `consult.py`: a list of lines in a brief text field is accepted instead of rejected.
+- `docs/THIRD_PARTY.md`: projects reviewed, licenses, what was taken (principles only).

@@ -33,7 +33,7 @@ class CleanInstall(unittest.TestCase):
         done = self.run_cmd('sh', 'scripts/install.sh', '--skills-dir', str(self.skills))
         self.assertEqual(done.returncode, 0, done.stderr)
         methods = sorted(p.name for p in (self.skills / 'productlab/methods').glob('*.md'))  # through the symlink
-        self.assertEqual(methods, ['finance.md', 'market-intelligence.md', 'marketing-sales.md', 'strategy.md'])
+        self.assertEqual(methods, ['channels.md', 'customer-behavior.md', 'finance.md', 'market-intelligence.md', 'marketing-sales.md', 'strategy.md'])
         lab = self.run_cmd(sys.executable, 'ops/productlab.py', 'doctor')
         self.assertEqual(lab.returncode, 0, lab.stderr)
         status = json.loads(lab.stdout)

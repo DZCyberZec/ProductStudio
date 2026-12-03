@@ -1,9 +1,11 @@
 {
   "methods": {
-    "skills/productlab/methods/finance.md": "9f6d2b18ee91927fd90f6db7d828f396419a94f5277bf599c2235e020fa62dc4",
-    "skills/productlab/methods/market-intelligence.md": "97a6f8025fa683f28db4571191753f2d6d0c804946c21069c55810d1c7be8061",
-    "skills/productlab/methods/marketing-sales.md": "69b8038f8884b901d067c18f7cae869ef62cf7db7d793bebbfad1dee4ca7a9c4",
-    "skills/productlab/methods/strategy.md": "29e4bdb2cb32fad02384a87fa0a501c0bdd2465f1bea45c673ee7e59f456a8c4"
+    "skills/productlab/methods/channels.md": "29a36abc3e5bcfa25c0536d1ff58387d31deaf858e9314f804ee8d7ec331299d",
+    "skills/productlab/methods/customer-behavior.md": "67c697c58a50077eea68343474a81a65be0742fb7749835e077c0e1fe465c4b6",
+    "skills/productlab/methods/finance.md": "8f6ef6464d460cee536d5432754c7998329fae44254ef8aa329f16e08db21686",
+    "skills/productlab/methods/market-intelligence.md": "4a6fac94861429081cbcff30d64854585fffb5bc28759d6e76f1df94598e0624",
+    "skills/productlab/methods/marketing-sales.md": "e85f3cfb8c1e1af837ae5624c0c21a5980b5e11b1cd3fb6dc2e28ce16d19910f",
+    "skills/productlab/methods/strategy.md": "4fc59770aab3f677bbd1ac0d4222ab6cdf1166244e7b8ac726012754139ca879"
   },
   "core": {
     "ops/bridge.py": "76846ef409373019095266d110cec2999a88a0f80129e782042447cfed2c7028",

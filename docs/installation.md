@@ -73,3 +73,12 @@ sh scripts/uninstall.sh
 ```
 
 This removes only the symbolic links recorded by the installer, and only if they still point where they were created (`--dry-run` shows what it would remove). It does not delete your projects. State folders (`~/.productdev`, and `projects/` and `ops/runtime/` inside the engine folder) are kept; delete them yourself if you want to remove past requests and run records. To remove the sign-ins, use the providers' own logout commands.
+
+## Isolated installation and updates (`scripts/install_engine.py`)
+`python3 scripts/install_engine.py --home ~/.productstudio/engine --workspace ~/.productstudio/workspace` creates a separate engine copy (own git history, neutral governance, pin verified, not certified)
+and a test workspace with the skill under the name `productlab-next`. It never touches `~/.claude`, `~/.codex` or an installed engine, and refuses an existing folder or an uncommitted source.
+
+**Engine state lives inside the engine home** (`projects/<topic>/`, `ops/runtime/`, `ops/evidence/`), untracked by git. This is the current design, kept as is: an engine home is therefore both the code
+and its working data. There is no in-place upgrade. To update, install a new copy next to the old one with other folder names, copy over the `projects/<topic>` folders you want to keep (they are plain
+files; consultation state resumes from them), point the workspace's `.claude/settings.json` (`PRODUCTSTUDIO_HOME`) at the new home, and remove the old copy yourself when you no longer need it.
+Separating code from state (a configurable state directory) is a known improvement for a later phase.

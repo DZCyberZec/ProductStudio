@@ -1,83 +1,35 @@
-# Marketing, growth, sales and go-to-market
+# Marketing strategy and offer design
 
-Craft notes, not a checklist. Choose what is needed. For numbers and break-even see `finance.md`; for segments and competitors
-`market-intelligence.md`.
+Craft notes, not a checklist. Use what the question needs and leave the rest: nothing here is a required step, a threshold or a deadline. For figures and break-even see `finance.md`; for market size and competitors `market-intelligence.md`; for reaching customers and selling `channels.md`; for how buyers think and decide `customer-behavior.md`; for the overall direction `strategy.md`.
 
-## Positioning and differentiation
-- A positioning answers four questions: *for whom* (narrow segment), *compared to which alternative* (often not a
-  competitor but a habit), *what unique value* (what they get that they do not get elsewhere), *why believe it* (proof: data,
-  reference, guarantee, method).
-- Testable sentence: "For [segment] who [need], [product] is a [category] that [unique benefit], unlike [alternative]".
-  If you cannot write it, there is no positioning. Try it on 5 people from the segment: do they understand it, remember it,
-  tell it apart from a competitor?
-- Differentiate on what the customer notices and pays for; avoid the invisible difference. A new category costs market education:
-  it is worthwhile only if the advantage is very large.
-- Pricing is part of positioning: a low price says "the same but cheaper", a high price says quality and requires proof.
+## Needs, segments and targeting
+- **Explicit needs** are what people say ("I want a quieter laptop"); **latent needs** are what they would not say or have not noticed (to look competent in front of colleagues, to stop worrying about a deadline). Explicit needs size a market quickly; latent ones usually explain why a product wins. Look for latent needs in behavior and workarounds, not only in answers.
+- **Segment by need and behavior, not only by demographics.** Two people of the same age and income can buy for opposite reasons; two very different people can buy for the same one. A useful segment differs from the others in what it needs, how it buys or what it will pay, so that a different offer, message or channel is justified. If it changes nothing, it is a statistic, not a segment.
+- **Targeting is a choice about where to concentrate, and its width depends on the market and the resources.** A mass consumer product with a large budget can address a broad group from the start; a service with a single owner may need a tight one. Narrow is a tool, not a virtue: a segment too small to matter is as bad a choice as "everyone". Compare a few segments on size, intensity of need, ability to pay, ease of reach and fit with what you can deliver.
+- Worked example of a segment defined by behavior (invented figures). A subscription of ready-made baby food: new parents (demographic) are 100%, but 35% buy mostly for time saving, 40% for ingredient quality and 25% for price. The quality group pays €6.50 a jar against €4.20 for the time-savers and €2.80 for the price group, which ignores the brand. Weighted willingness to pay is 0.35 × 4.20 + 0.40 × 6.50 + 0.25 × 2.80 = €4.77, a number that describes nobody. Per 100 parents reached, with a jar costing €2.50 to make (assumed): at €4.20 the time-savers and the quality group buy (75): revenue €315, margin 75 × 1.70 = €127.50; at €6.50 only the quality group buys (40): revenue €260 but margin 40 × 4.00 = €160; at €2.80 everyone buys (100): revenue €280, margin 100 × 0.30 = €30. Revenue ranks the prices 4.20, 2.80, 6.50; margin ranks them 6.50, 4.20, 2.80. The answer depends on what is being optimized and on how many parents can be reached.
 
-## Channels and growth
-- **AARRR funnel** as a map, not an obligation: acquisition, activation, retention, revenue, referral. Find where most people
-  are lost: optimizing the last step when the first loses 95% is a classic mistake.
-- **Channels**: organic search (SEO, content), paid search, social and community, email, partnerships and resellers, direct sales,
-  word of mouth/referral, marketplaces and app stores, events, PR. For each channel estimate: who it reaches, cost per
-  contact, hypothesized conversion rate, time to results, scalability, dependence on a platform.
-- **Selection rule**: 1-2 channels at launch, those where the segment already searches and where you have an advantage (relationships, content,
-  cost). A channel is declared "tested" only with an experiment that had a success criterion before it started.
-- **30-60 day test plan**: hypothesis, channel, maximum budget, metric, success/failure threshold, resulting decision.
-- **Structural growth**: loops (each customer brings the next), content that accumulates, integrations, distribution
-  partnerships, expansion into adjacent segments. Distinguish it from bought growth, which stops when the budget runs out.
+## Positioning
+- A positioning says *for whom*, *compared to which alternative*, *what unique value* and *why believe it* (proof: data, a reference, a guarantee, a visible method). Testable sentence: "For [segment] who [need], [product] is a [category] that [unique benefit], unlike [alternative]". If it cannot be written, there is none; read it to a few people in the segment and see whether they understand it, repeat it and tell it from the rest.
+- **The alternative has three levels, and the third is usually the strongest competitor.** (1) Direct competitors, same solution. (2) Different solutions to the same problem. (3) Habit or doing nothing: the cost of changing, the inertia, the "good enough". Example: a weekly home-cleaning subscription for busy families competes with other cleaning firms (1), a robot vacuum, a relative or a one-off deep clean (2), and the Sunday morning everyone already spends cleaning (3). The message that wins against (3) is about the Sunday morning, not about the cleaning firm.
+- Pricing is part of positioning: a low price says "the same, cheaper"; a high price says quality and asks for proof. A new category costs education and is worth it only if the advantage is large and visible.
 
-Worked example of funnel arithmetic (invented figures): 10,000 visitors, 4% sign up (400), 25% activate (100), 20% of those pay (20). Raising
-activation from 25% to 40% gives 400 × 0.40 × 0.20 = 32 payers (+60%); raising visit-to-sign-up from 4% to 5% gives 25 (+25%); raising payment from 20% to
-25% gives 25 (+25%). Every step multiplies, so an equal relative gain in any step gives the same relative gain in payers; the question is which step can realistically improve the most
-for the least effort. Here activation (a +15-point gain is plausible when the first minutes of use are fixed) deserves the first look, before any traffic is bought. Losing 96% at
-sign-up is normal for cold traffic: the size of a loss is not a reason to work on that step.
+## Value proposition and offer
+- A useful frame for **perceived value**: (desired outcome × perceived probability of getting it) ÷ (time to the result × effort or hassle). It is a reasoning aid for finding levers, not a measurement; the scores are judgments. Price is only one lever, and often the least profitable: outcome (what exactly they get), probability (guarantee, proof, a method, a trial), time (speed to the first visible result), effort (done-for-you, setup, support).
+- Worked example (invented scores, scale 1-10 for outcome and effort, months for time). A home-exercise program for people over 50: outcome 8, probability 0.5, 4 months to see a result, effort 4: 8 × 0.5 ÷ (4 × 4) = 0.25. At the same price, but with a plan built for the person, a first-milestone check at week 8 and a satisfaction guarantee: probability 0.75, time 2 months, effort 3: 8 × 0.75 ÷ (2 × 3) = 1.0. Four times the perceived value on these judgment scores, with no discount, provided the plan, the check and the guarantee cost less per customer than the value they add.
+- Build the offer as a package: core, what makes it easy to say yes (guarantee, trial, instalments, bundle), what makes it easy to keep. Discounting is the weakest of these because it teaches customers to wait.
 
-Worked comparison of channels (invented figures, a customer worth €32 of monthly margin). *Content*: €1,500 a month, nothing for six months, then 25 customers a month:
-€120 per customer over the first year (€18,000 for 150 customers), €60 once it matures, and it keeps working. *Paid search*: €3,000 a month, 1,200 clicks at €2.50,
-3% convert, 36 customers, about €83 each, and it stops when the money stops. *Reseller*: a 20% revenue share on a €40 monthly plan is about €96 per
-customer in the first year, with no upfront cost but a ceiling set by the partner's reach. Compare payback (€83 / €32 ≈ 2.6 months for paid search) **and** the cash needed
-before the first customer arrives (€9,000 for content); the right choice depends on the cash the owner has and on the horizon.
+## Differentiation and brand
+- Differentiate on what the customer notices and values; an invisible advantage is not one. It may be the product, the service, the access, the convenience, the origin story or the identity it signals.
+- A **brand is accumulated memory and trust**: what comes to mind at the moment of choice and the confidence that the promise will be kept. It is built by consistency (same promise, same experience, repeated) and by distinctive, recognizable cues, not by a logo. A strong brand lets the same product earn a higher price, lower the effort of choosing and survive a mistake. Treat it as an asset with a cost and a horizon, not as decoration; for a small business trust may come first from visible proof and a person to talk to.
 
-## Commercial strategy and sales
-- **Who decides, who uses, who pays, who blocks.** In B2B the sales cycle depends on the size of the purchase, the number of
-  people involved, internal procedures, urgency. A low price with a long cycle and many decision makers cannot be sustained with direct sales.
-- Typical **objections** to prepare for: price, risk, time to switch, integration, trust (why you?), "we already do it".
-- **Offer**: paid pilot, guarantee, limited trial, tiered packages; avoid discounting as the only lever.
-- **Partners and distribution**: who already has the relationship with the customer and why they should want you (margin, completeness of their
-  offer, reduction of a problem of theirs). An agreement rests on an incentive for the other party, not just on a good idea.
-- Do not infer commercial access, available customers or references from a professional collaboration or a title: they are hypotheses
-  to verify and to declare.
+## Monetization and retention
+- **One asset can be monetized in several ways**: one-off sale, subscription, usage fee, licensing to a company that already has customers, a bundle with something else, a premium tier, a marketplace commission, sponsorship. Each fits a different buyer and a different cash profile. Compare them for the same asset before committing.
+- Worked example (invented figures). A library of 200 recorded cooking lessons. One-off course at €120 to 1,000 buyers a year: €120,000, paid up front. Subscription at €9 a month with 8% monthly churn: average life 1 ÷ 0.08 = 12.5 months (the constant-churn shortcut), lifetime revenue 12.5 × 9 = €112.50 per subscriber. Per customer the two are close in value (€120 at once against €112.50 over about a year); what differs is timing, the retention risk and what a subscriber might also buy (before acquisition and delivery costs, not modeled here). A flat licence to a retailer's loyalty program: €60,000 a year from one partner. The choice depends on cash needed now, on how many buyers can be reached and on the concentration risk of one licensee.
+- **Retention is often the cheapest growth** and the reason a business is profitable at all. Understand why people stay (habit, results, community, cost of leaving, contractual) and why they leave (the job is done, a better option, price, neglect). Example (invented): 1,000 customers with 92% monthly retention leave 0.92^12 ≈ 37% after a year, about 368 customers; at 95% they leave 0.95^12 ≈ 54%, about 540 customers. Three points a month are 172 customers a year, comparable to a good acquisition campaign.
 
-## Go-to-market and launch
-- **Beachhead**: the first, narrow segment, where the need is acute, quickly reachable, with references that open the neighboring ones.
-  Then the expansion sequence.
-- **Phases**: discovery (conversations, testing the positioning sentence), pre-launch (waiting list, page, pre-orders, pilot),
-  launch (main channel, announcement, first reviews), consolidation (retention, references, second channel).
-- **Fit signals**: customers who pay before the product is complete; feature requests from the same type of
-  customer; repeat purchases and spontaneous word of mouth. Compliments and free sign-ups are not fit signals.
-- **Launch without budget**: one pilot customer, a community where you are already present, content useful to the segment, partners who
-  share the same customer.
-
-## Internationalization
-- Before a new country: local size and willingness to pay, language (translation vs. localization), regulation and
-  taxation, payment methods, local competitors, local channel, price adapted to purchasing power, support and time zones.
-- A new country is a new go-to-market: it costs almost as much as the first. Enter where you have a specific reason (a partner, a
-  language already in use, demand already visible) and not "where the market is biggest".
-- Test with one page and one channel before translating everything.
-
-Worked example of choosing a country (invented). A European software service can enter Germany (largest market, strong local competitors, no contact), France (mid-size, a professional
-association has offered a pilot) or Spain (small, almost no competitors, no contact). The size ranking says Germany; the evidence that decides is the existing relationship: start in France,
-with a localized page, one channel and three pilots in 60 days, and use the result to judge whether the model transfers. Keep Germany as the option to reconsider if the pilot works
-and capital allows it.
-
-## Mistakes to avoid
-Channels chosen out of habit; "selling to everyone"; confusing traffic with customers; launching in several countries at once;
-increasing spend on an unproven channel; not measuring where people are lost; underestimating the cost of the owner's
-sales time; promising results or timelines that cannot be justified.
-
-## What a result can look like
-In a complete analysis, usually (in a discussion, only what changes the decision): the positioning in one sentence; 2-3 channels with reason, cost and time estimated in scenarios; the first experiment with a success
-criterion; a sequence (first segment, then which ones); the main objections and the answer. Generic example: for a service
-for a regulated profession, a direct channel of conversations with 20 professionals, a monthly piece of content on a recurring
-problem and an agreement with an association, with the threshold "3 paid pilots in 60 days" to decide whether to
-extend.
+## Go-to-market, expansion and what a result can be
+- **Go-to-market is a sequence of choices** (who first, with what offer, through which channels, with which proof, then who next). It can be wide or narrow depending on the resources, the market and how fast competitors can copy; a narrow start is useful when resources are thin or references are needed, a wide start when the market rewards presence and the capital exists. Do not impose a small test before reasoning: reason first, test where uncertainty is large and cheap to resolve.
+- Worked example (invented figures). A chilled drink: a national retail chain listing in 400 stores selling 15 units a week at €1.40 to us gives 400 × 15 × 52 = 312,000 units and €436,800 a year, against about €150,000 of listing and promotion costs. With a production cost of €0.90 a unit (assumed) the chain contributes 312,000 × 0.50 = €156,000, only €6,000 after listing costs in year one; 40 specialty shops selling 25 units a week at €1.70 give 40 × 25 × 52 = 52,000 units and 52,000 × 0.80 = €41,600, or €31,600 after an assumed €10,000 of samples and local distribution. At a production cost of €0.60 the chain would give 312,000 × 0.80 − 150,000 = €99,600 against 52,000 × 1.10 − 10,000 = €47,200. The routes cross at about €0.80 a unit: the unit margin decides which is bigger in year one; the chain also buys reach and its listing cost may not recur, while the specialty shops' sales can later be the argument for the chain.
+- **International expansion needs a specific reason** (existing demand, a partner, a language already in use, a regulatory advantage), not only "the market is bigger". A new country is a new go-to-market: localization, regulation and tax, payments, local competitors and channels, support hours, price versus local purchasing power. Example (invented): a specialty-food brand with 20,000 orders a year already ships 18% to Germany: 3,600 orders. A €40,000 localization of site, support and returns lifting German orders by 50% adds 1,800 × €45 × 30% margin = €24,300 a year; payback 40,000 ÷ 24,300 ≈ 1.6 years.
+- **What a result can look like** is whatever helps the decision, with no required format: a positioning sentence, two or three segments compared, an offer with its levers, a sequence of markets and channels with the reasoning, the economics of the monetization options, the main objections. Show the assumptions and what would change the answer.
+- Mistakes to watch: selling to everyone or to a segment too small to matter; copying a model from another industry; treating price as the only lever; confusing traffic with customers; entering several countries without a reason; ignoring retention; promising results or dates that cannot be justified.
