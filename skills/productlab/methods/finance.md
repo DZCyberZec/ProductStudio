@@ -20,6 +20,10 @@ cash, risk and value: compare at least two different logics before choosing.
 - It is tested by asking for payment (pre-sale, paid pilot), not by asking "how much would you pay?".
 - A price that is too low signals low quality and reduces the margin for channels and support.
 
+Worked pricing example (invented figures). A tool saves a customer 6 hours a month at €30 an hour: €180 a month, €2,160 a year. The 10-20% heuristic gives €216-432 a year
+(€18-36 a month); a competitor charges €25 and the cost floor is €6 a month. Two prices are worth testing, €29 and €19, by asking for payment from ten prospects each. Break-even between them:
+€29 earns more than €19 as long as its conversion is at least 19 / 29 ≈ 66% of the conversion at €19.
+
 ## Unit economics
 - **Contribution margin** = revenue − variable costs per customer (hosting, payment, support, commissions, cost of goods sold).
 - **CAC** = acquisition costs (marketing + sales, including the owner's time valued) / new customers in the period.
@@ -34,6 +38,10 @@ cash, risk and value: compare at least two different logics before choosing.
 - For one-off or service models: revenue per project, real hours (including commercial effort), quote
   close rate, margin per hour.
 
+- **Margins are not one number.** Gross margin = revenue − cost of goods sold; contribution margin = revenue − all variable costs per customer (including support, payment fees,
+  commissions); operating margin also subtracts fixed costs and the owner's valued time. A service at €900 with €250 of delivery cost and €100 of fees and commissions has a gross margin of 72%,
+  a contribution margin of about 61%, and may have a negative operating margin until volume covers fixed costs.
+
 ## Scenarios and sensitivity
 - **Three scenarios** (conservative, base, optimistic) with visible inputs and written formulas. They are not the average of three invented numbers: change
   together the variables that move together (if the channel performs worse, conversion also drops).
@@ -41,6 +49,11 @@ cash, risk and value: compare at least two different logics before choosing.
   each ±30% and observing the result. What moves the conclusion is what must be verified first.
 - **Thresholds**: which values of the critical variable make the idea unsustainable, and which make it interesting.
 - Write down what happens if the price doubles and if it halves: it often reveals that the wrong variable is being optimized.
+
+Worked sensitivity (invented base case): price €40 a month, margin 80% (€32), churn 3% a month, CAC €300. LTV = 32 / 0.03 ≈ €1,067; LTV/CAC ≈ 3.6; payback = 300 / 32 ≈ 9.4 months.
+Moving one variable by ±30%, holding the others: churn 3.9% → LTV ≈ €821, ratio 2.7; churn 2.1% → LTV ≈ €1,524, ratio 5.1. CAC €390 → ratio 2.7, payback 12.2 months; CAC €210 → ratio 5.1, payback 6.6.
+Price €52 → ratio 4.6; price €28 → ratio 2.5 and payback 13.4 months (assuming churn does not change, which is optimistic: a price change usually moves churn and conversion too). Thresholds: the ratio falls
+below 3 if monthly churn exceeds about 3.6% or CAC exceeds about €356. Churn and CAC matter equally here, so the first thing to verify is whichever is cheaper to measure.
 
 ## Quality of numbers
 - Label every input: **data** (with source), **reported** (unverified source), **assumption**. A model made entirely of assumptions is an exercise in

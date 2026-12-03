@@ -18,6 +18,26 @@ If the owner is looking for directions, do not start by validating the first ide
 - **When to move to selection:** when the owner has to commit time or money, or when the options
   have started to repeat. An exploratory chat does not require validating every idea.
 
+## Techniques that produce different options
+Use them to leave the first idea behind, not as a ritual. Each gives a different economic logic.
+- **Unbundle**: sell only the most painful step of a larger job. **Rebundle**: combine pieces that the customer buys separately today.
+- **Change the buyer**: who bears the cost of the problem, who has the budget, who profits if it disappears? It is often not the user.
+- **Change the asset**: an audience, a dataset, a process or a skill can become the product (or the distribution) instead of the thing first imagined.
+- **Change the timing of payment**: pay per result, pay later, prepay for a discount, deposit plus success fee.
+- **Transplant**: what works in another country, industry or size of customer and is still missing here ("X for Y"); then ask why it is missing.
+- **Invert a constraint**: what if the price were ten times lower or higher, the customer ten times bigger, the delivery manual instead of automated?
+- **Remove the incumbent's assumption**: what does everyone in this market take for granted (long contracts, per-seat pricing, a sales call)?
+
+Worked example (invented figures, only to show the reasoning). An owner has a community of 4,000 hobby beekeepers and the skill to build web tools.
+1. *Paid membership and courses*: 4,000 × 5% × €60 a year = €12,000. Recurring, slow, capped by the size of the community.
+2. *Equipment affiliate shop*: 600 orders a year × €150 × 8% commission = €7,200. Low effort, dependent on one supplier.
+3. *Sponsored product tests for equipment brands*: 6 tests × €1,500 = €9,000. The buyer is a company, not a member: a change of buyer.
+4. *Hive-record software sold to the regional associations* (they must keep records and have a budget): if 12 associations pay €2,400 a year, €28,800 with a long sales cycle. A change of buyer and of asset.
+5. *Sell the anonymized aggregate of hive observations to agricultural-input companies*: could be the largest, but needs critical mass the community does not yet have.
+6. *Wait and keep it as a content project*: costs little, preserves the audience, and has an opportunity cost of whatever the owner would otherwise do with the time.
+What the exercise shows: the community alone caps near €10-20k, so options 3 and 4 (a different buyer) deserve the first test, e.g. five conversations
+with association managers before writing code. That conclusion was not visible from the first idea (membership).
+
 ## Selecting without false precision
 - Compare options on the few variables that really decide: size and growth of the possible earnings, time to first
   revenue, investment and risk, defensible advantage, fit with what the owner knows and has, reversibility.
@@ -51,6 +71,20 @@ just whether it holds up in the first year.
 - A useful sequence: narrow, urgent starting segment → proof that it works there → extension to neighboring segments.
 - Innovation: distinguish what is new in the product (technology, format), in the model (who pays, how) and in the channel. Often the
   novelty that matters is in the model or the channel, not in the technology.
+
+## Reasoning when data is incomplete
+Missing data is the normal case. Do not refuse a number and do not invent a precise one: give an estimate with a range and say what each input is
+(data, reported by an unverified source, assumption).
+- **Fermi estimate**: split the quantity into factors you can bound, give each a low and a high, multiply the ends. Example: clinics able to buy a
+  scheduling add-on in a country: 20,000 clinics (a statistic to cite) × 25-45% with at least three practitioners (assumed) × 30-60% not locked into a
+  competing system (assumed) = about 1,500-5,400 prospects. If break-even needs 400 customers, the decision is the same at both ends of the range:
+  **estimate only until the decision stops changing**, then spend the effort elsewhere.
+- **Triangulate** with two independent routes (customers × price from the bottom, sector spend from the top, an analogous country scaled by size). If they
+  fall within a factor of two or three, the order of magnitude is good enough to decide; if they do not, the gap shows which assumption to examine.
+- **Conditional recommendation**: "if the first-year retention is above 70%, build; below 50%, do not; in between, run the 60-day test", plus the cheapest way
+  to learn retention. A recommendation that names what would change it is stronger than one that hides it.
+- **Label the status**: a scenario is a consequence of assumptions, not evidence. Never let a figure from a scenario reappear later as if it had been observed.
+- When the evidence could still change the answer and a search is allowed, search for that one input before widening the analysis.
 
 ## Mistakes to avoid
 - Validating before having generated, and killing an idea on a single criterion (risk, cost) without seeing the possible gain.

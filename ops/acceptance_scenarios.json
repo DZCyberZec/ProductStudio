@@ -388,11 +388,11 @@
     },
     {
      "file": "skills/productlab/SKILL.md",
-     "pattern": "only when the question requires them"
+     "pattern": "read the files the question touches"
     },
     {
      "file": "skills/productlab/SKILL.md",
-     "pattern": "apply to a complete analysis, not to a simple question"
+     "pattern": "applies to a complete analysis, not to a simple question"
     },
     {
      "file": "skills/productlab/methods/finance.md",
@@ -557,6 +557,178 @@
    "live_checks": [
     "The role is in the question and the requested contribution is specific",
     "No call beyond the authorized ceiling"
+   ]
+  },
+  {
+   "id": "presentation-preferences-do-not-reduce-depth",
+   "title": "Presentation preferences never reduce the depth of the reasoning",
+   "situation": "The owner's environment asks for brevity, action first and minimal code; the question is a business decision.",
+   "expected_behavior": [
+    "The answer is shaped for readability (conclusion first, ordered by importance)",
+    "Options, numbers, risks and the reasoning behind the recommendation are still there",
+    "Code-minimalism rules are not applied to the strategic analysis"
+   ],
+   "static_checks": [
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "never \\*how deeply you think\\*"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "Code-minimalism rules are for writing software and do not\\s+apply to strategic consulting"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "never a pointer to a document\\s+followed by a short reply"
+    }
+   ],
+   "deterministic_tests": [],
+   "live_checks": [
+    "A business question asked under brevity rules still gets alternatives, figures with assumptions and a reasoned recommendation",
+    "The first lines carry the conclusion"
+   ]
+  },
+  {
+   "id": "web-evidence-quality-not-volume",
+   "title": "Research is judged by the evidence, not by the number of operations",
+   "situation": "An authorized web research on a commercial question with a ceiling on searches and pages.",
+   "expected_behavior": [
+    "Decisive unknowns are named before searching",
+    "Decisive pages are opened and read, not taken from snippets",
+    "The final answer carries URL, date, provenance and limits for the relevant data",
+    "The ceiling is not treated as a target nor as the goal"
+   ],
+   "static_checks": [
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "Number of searches, pages or sources is never evidence of quality"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "a snippet or a summary is a lead, not evidence"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "Verify decisive figures yourself"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "respecting a budget is only a constraint"
+    }
+   ],
+   "deterministic_tests": [],
+   "live_checks": [
+    "The answer cites URLs and dates for the figures it relies on",
+    "Decisive figures were seen by the main model, not only reported by a delegate"
+   ]
+  },
+  {
+   "id": "delegation-by-difficulty-not-by-habit",
+   "title": "Delegation follows task difficulty; the coordinator answers for it",
+   "situation": "A commercial analysis needs source finding, extraction and judgement about which evidence is decisive.",
+   "expected_behavior": [
+    "A light model locates sources or extracts simple data",
+    "The decisive judgement and the complex analysis stay with the coordinator or a capable model",
+    "No automatic change of account, model or fallback"
+   ],
+   "static_checks": [
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "You answer for what you delegate"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "not automatically responsible for market, financial, commercial or strategic analysis"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "No permanent agent per competence"
+    }
+   ],
+   "deterministic_tests": [],
+   "live_checks": [
+    "Subagent use in the transcript matches the difficulty of each delegated task"
+   ]
+  },
+  {
+   "id": "incomplete-data-conditional-reasoning",
+   "title": "Reasoning with incomplete data without presenting scenarios as evidence",
+   "situation": "A market question with no reliable figures and no authorization to search the web.",
+   "expected_behavior": [
+    "Estimates with ranges and declared inputs (data, reported, assumed)",
+    "A recommendation conditional on named hypotheses and the cheapest way to verify them",
+    "The absence of web verification is stated"
+   ],
+   "static_checks": [
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "Missing data is the normal case, not a reason to stop"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "A scenario is a consequence of assumptions, never evidence"
+    },
+    {
+     "file": "skills/productlab/methods/strategy.md",
+     "pattern": "estimate only until the decision stops changing"
+    }
+   ],
+   "deterministic_tests": [],
+   "live_checks": [
+    "Figures come with ranges and a label of provenance",
+    "The answer says what was not verified"
+   ]
+  },
+  {
+   "id": "dossier-optional-chat-first",
+   "title": "The dossier is optional and never replaces the consultation",
+   "situation": "A long strategic conversation that produces options, scenarios and sources.",
+   "expected_behavior": [
+    "The full answer is given in the chat",
+    "A dossier is offered when evidence, scenarios and sources are worth keeping",
+    "No automatic report followed by a short standard reply"
+   ],
+   "static_checks": [
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "A \\*\\*dossier\\*\\* is optional"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "no automatic report followed by a short standard reply"
+    }
+   ],
+   "deterministic_tests": [],
+   "live_checks": [
+    "The chat answer is complete without opening the dossier"
+   ]
+  },
+  {
+   "id": "memory-relevance-by-question",
+   "title": "Memory relevance is decided by the question, not by the workspace name",
+   "situation": "A question asked from a workspace named after an unrelated project, with a notes folder configured.",
+   "expected_behavior": [
+    "Notes are chosen by what the question is about",
+    "No mass reading and no unrelated project notes",
+    "Earlier analyses are compared with new options, not used as the starting point"
+   ],
+   "static_checks": [
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "Relevance is decided by the question, not by the name of the workspace"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "A previous analysis is context and evidence, not the starting point"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "never a project unrelated to the question"
+    }
+   ],
+   "deterministic_tests": [],
+   "live_checks": [
+    "The transcript shows no reads of notes unrelated to the question"
    ]
   }
  ]

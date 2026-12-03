@@ -26,6 +26,16 @@ Craft notes, not a checklist. Choose what is needed. For numbers and break-even 
 - **Structural growth**: loops (each customer brings the next), content that accumulates, integrations, distribution
   partnerships, expansion into adjacent segments. Distinguish it from bought growth, which stops when the budget runs out.
 
+Worked example of funnel arithmetic (invented figures): 10,000 visitors, 4% sign up (400), 25% activate (100), 20% of those pay (20). Raising
+activation from 25% to 40% gives 400 × 0.40 × 0.20 = 32 payers (+60%); raising visit-to-sign-up from 4% to 5% gives 25 (+25%); raising payment from 20% to
+25% gives 25 (+25%). The leak that is largest in relative terms (activation) is the first to examine, and before any traffic is bought.
+
+Worked comparison of channels (invented figures, a customer worth €32 of monthly margin). *Content*: €1,500 a month, nothing for six months, then 25 customers a month:
+€120 per customer over the first year (€18,000 for 150 customers), €60 once it matures, and it keeps working. *Paid search*: €3,000 a month, 1,200 clicks at €2.50,
+3% convert, 36 customers, about €83 each, and it stops when the money stops. *Reseller*: a 20% revenue share on a €40 monthly plan is about €96 per
+customer in the first year, with no upfront cost but a ceiling set by the partner's reach. Compare payback (€83 / €32 ≈ 2.6 months for paid search) **and** the cash needed
+before the first customer arrives (€9,000 for content); the right choice depends on the cash the owner has and on the horizon.
+
 ## Commercial strategy and sales
 - **Who decides, who uses, who pays, who blocks.** In B2B the sales cycle depends on the size of the purchase, the number of
   people involved, internal procedures, urgency. A low price with a long cycle and many decision makers cannot be sustained with direct sales.
@@ -52,6 +62,11 @@ Craft notes, not a checklist. Choose what is needed. For numbers and break-even 
 - A new country is a new go-to-market: it costs almost as much as the first. Enter where you have a specific reason (a partner, a
   language already in use, demand already visible) and not "where the market is biggest".
 - Test with one page and one channel before translating everything.
+
+Worked example of choosing a country (invented). A European software service can enter Germany (largest market, strong local competitors, no contact), France (mid-size, a professional
+association has offered a pilot) or Spain (small, almost no competitors, no contact). The size ranking says Germany; the evidence that decides is the existing relationship: start in France,
+with a localized page, one channel and three pilots in 60 days, and use the result to judge whether the model transfers. Keep Germany as the option to reconsider if the pilot works
+and capital allows it.
 
 ## Mistakes to avoid
 Channels chosen out of habit; "selling to everyone"; confusing traffic with customers; launching in several countries at once;
