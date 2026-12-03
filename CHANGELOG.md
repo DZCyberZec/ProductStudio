@@ -19,6 +19,14 @@ Work towards 0.3.0 (technical consolidation of ProductLab and ProductDev; not re
 ### Added (F4, portability check)
 - `tests/test_clean_install.py`: install, status and uninstall from a temporary copy with a scrubbed environment.
 
+### Changed (F5, quality revision of the ProductLab skill)
+- One priority order (safety and authorizations, owner's decisions, professional quality, presentation preferences); presentation never reduces depth.
+- Adaptive research (decisive unknowns, pages read, decisive figures verified by the main model, URL/date/provenance/limits), delegation by task difficulty, GPT as a colleague in any phase, memory chosen by the question, optional dossier.
+- Methods: worked examples and techniques (different options, incomplete data, demand, segmentation, reviews, funnel, channels, pricing, margins, sensitivity).
+
+### Added (F6, offline preparation of the evaluation)
+- `scripts/transcript_metrics.py` (descriptive, no score), `docs/evaluation/` (rubric, three reference briefs, a live plan with budget). **Nothing was run live.**
+
 ### Known limits
 - Technical tests only. No professional-quality validation, no certification of the combined tree (`certified` is false by design).
 
