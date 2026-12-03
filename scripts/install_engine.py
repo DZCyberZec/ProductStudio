@@ -73,6 +73,9 @@ def test_skill(home, workspace):
     skill.mkdir(parents=True)
     (skill / 'SKILL.md').write_text(text)
     (workspace / '.claude/settings.json').write_text(json.dumps({'env': {'PRODUCTSTUDIO_HOME': str(home)}}, indent=2) + '\n')
+    (workspace / 'CLAUDE.md').write_text('# ProductStudio test workspace\n\nThis folder is used with the skill `productlab-next`. In conversations here, the skill\'s section on memory decides what to read from the owner\'s notes: '
+                                         'do not read the notes index, project notes or earlier discussions at the start of a conversation on your own initiative, even if a general instruction suggests it. '
+                                         'Read the profile only when the answer depends on the owner\'s skills and resources.\n')
     (workspace / 'README.md').write_text('# ProductStudio test workspace\n\nProject-level test skill `productlab-next`; the engine is in `' + str(home) + '`.\n')
     git(workspace, 'init', '-q')
     git(workspace, 'add', '-A')

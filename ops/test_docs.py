@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PROJECTS = re.compile(r'project-alpha|project-beta', re.I)
 UNIVERSAL = ('tests/governance/AGENTS.md', 'tests/governance/CLAUDE.md', 'tests/governance/studio/OWNER.md',
-             'tests/governance/studio/STRATEGY.md', 'skills/productlab/SKILL.md')
+             'tests/governance/studio/STRATEGY.md', 'skills/productlab/SKILL.md', 'skills/productlab/operations.md')
 
 
 METODI = ('strategy', 'market-intelligence', 'marketing-sales', 'finance', 'channels', 'customer-behavior')
@@ -30,15 +30,16 @@ class Docs(unittest.TestCase):
             self.assertGreater(len(re.sub(r'\s+', ' ', text)), 3500, name)  # not a list of terms
 
     def test_skill_has_no_default_engine_and_uses_the_project_workspace_terminal(self):
-        skill = (ROOT / 'skills/productlab/SKILL.md').read_text()
-        self.assertNotIn(':-', skill.split('## 0.')[0])  # no ${PRODUCTLAB_HOME:-default}
+        skill = (ROOT / 'skills/productlab/operations.md').read_text()
+        self.assertNotIn(':-', (ROOT / 'skills/productlab/SKILL.md').read_text())  # no ${PRODUCTLAB_HOME:-default}
+        self.assertNotIn(':-', skill.split('## 0.')[0])
         self.assertNotIn('path:$ENGINE', skill)
         self.assertIn('path:$PWD', skill)
         self.assertIn('relative to the engine root', skill)
 
     def test_skill_names_the_context_to_read_and_the_non_normative_sources(self):
-        skill = (ROOT / 'skills/productlab/SKILL.md').read_text()
-        for needle in ('studio/STRATEGY.md', 'PRODUCTSTUDIO_NOTES_DIR', '`memory-export/`', 'Never normative', 'not a confirmation'):
+        skill = (ROOT / 'skills/productlab/SKILL.md').read_text() + (ROOT / 'skills/productlab/operations.md').read_text()
+        for needle in ('studio/STRATEGY.md', 'PRODUCTSTUDIO_NOTES_DIR', '`memory-export/`', 'never normative', 'not a confirmation'):
             self.assertIn(needle, skill)
 
     def test_bridge_keeps_project_docs_out_of_agent_context(self):

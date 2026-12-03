@@ -64,6 +64,7 @@ class Installer(unittest.TestCase):
         self.assertEqual(skill.split('## Priorities', 1)[1], original.split('## Priorities', 1)[1])  # the body is the same
         settings = json.loads((self.tmp / 'ws/.claude/settings.json').read_text())
         self.assertEqual(settings['env']['PRODUCTSTUDIO_HOME'], str(self.tmp / 'engine'))
+        self.assertIn('earlier discussions', (self.tmp / 'ws/CLAUDE.md').read_text())
         self.assertTrue((self.tmp / 'ws/.git').is_dir())
 
     def test_refuses_an_existing_home_and_a_dirty_source(self):

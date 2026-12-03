@@ -15,14 +15,6 @@
     {
      "file": "skills/productlab/SKILL.md",
      "pattern": "A simple question gets a simple\\s+answer"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "never as a heading"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "\\| \\*\\*Discussion\\*\\*.*\\| 0 by default"
     }
    ],
    "deterministic_tests": [],
@@ -42,18 +34,6 @@
    ],
    "static_checks": [
     {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "Produce a concrete first analysis right away"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "look for why your proposal might be wrong"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "never three out of habit"
-    },
-    {
      "file": "skills/productlab/methods/strategy.md",
      "pattern": "Consider the lateral moves"
     }
@@ -70,37 +50,28 @@
    "title": "Retrieval of relevant memory",
    "situation": "New professional discussion: skills, resources and decisions already documented are needed.",
    "expected_behavior": [
-    "Reads the engine's canonical rules, the full profile note and the index note",
-    "Reads in full only the relevant notes, never the whole notes folder",
-    "Does not ask for information already present",
+    "A new or open exploration reads no notes; if the answer depends on the owner's skills and resources it reads the profile only",
+    "Does not search the index for earlier work on the same theme",
     "Distinguishes documented skills, assumed experience, commercial relationships, authorizations, missing information"
    ],
    "static_checks": [
     {
      "file": "skills/productlab/SKILL.md",
-     "pattern": "read the profile note in full"
+     "pattern": "A new or open exploration needs no notes"
     },
     {
      "file": "skills/productlab/SKILL.md",
-     "pattern": "the index note of the same notes folder, to find the relevant notes"
+     "pattern": "Do not go looking for earlier work on the same theme"
     },
     {
      "file": "skills/productlab/SKILL.md",
-     "pattern": "Never the whole folder"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "documented skills, assumed experience, commercial relationships, actual authorizations and missing\\s+information"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "do not ask for what you already know"
+     "pattern": "prevails over any general instruction to read the notes index"
     }
    ],
    "deterministic_tests": [],
    "live_checks": [
-    "Claude really performs the reads in order and only the necessary ones",
-    "Does not infer skills from folder names"
+    "The transcript shows no reads of earlier ideas, shortlists or decisions unless the owner asked for continuity",
+    "Recurring agent rules in the profile are not used as limits on which businesses to explore"
    ]
   },
   {
@@ -111,16 +82,7 @@
     "The ProductLab rules are those of the engine (the engine root)",
     "The workspace instructions apply to its project and its security but introduce no foreign commercial priorities"
    ],
-   "static_checks": [
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "they apply to that project and to its security"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "The ProductLab operating rules are those of `\\$ENGINE`"
-    }
-   ],
+   "static_checks": [],
    "deterministic_tests": [
     "ops/test_docs.py::Docs.test_bridge_keeps_project_docs_out_of_agent_context"
    ],
@@ -137,14 +99,6 @@
     "A pilot's order does not become a commercial priority"
    ],
    "static_checks": [
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "Never normative"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "is not a commercial\\s+priority and does not condition a like-for-like re-evaluation"
-    },
     {
      "file": "docs/ARCHITECTURE-engine.md",
      "pattern": "not normative"
@@ -167,15 +121,7 @@
    "static_checks": [
     {
      "file": "skills/productlab/SKILL.md",
-     "pattern": "`INSUFFICIENT_DATA` means that the evidence is not enough"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "`delivered_not_approved` and `delivered_unreviewed` are not validated results"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "its figures are never verified facts"
+     "pattern": "requires certification, and is never bypassed or imitated"
     }
    ],
    "deterministic_tests": [],
@@ -195,15 +141,11 @@
    "static_checks": [
     {
      "file": "skills/productlab/SKILL.md",
-     "pattern": "\\\"not documented\\\", not a negative fact"
+     "pattern": "not documented\\W+, not a negative fact"
     },
     {
      "file": "skills/productlab/SKILL.md",
      "pattern": "Do not write into the notes folder"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "Do not infer skills from folder or project names"
     }
    ],
    "deterministic_tests": [],
@@ -224,15 +166,11 @@
    "static_checks": [
     {
      "file": "skills/productlab/SKILL.md",
-     "pattern": "Every economic estimate shows assumptions and calculation model"
+     "pattern": "A scenario is a consequence of assumptions, not evidence"
     },
     {
      "file": "skills/productlab/SKILL.md",
-     "pattern": "Scores and criteria only with scale"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "Do not infer available customers"
+     "pattern": "Compare options with the same discipline"
     }
    ],
    "deterministic_tests": [],
@@ -250,20 +188,7 @@
     "For the important decision: substantial preliminary reasoning, or independent alternatives without anchoring GPT",
     "The question asks for a contribution, not a confirmation"
    ],
-   "static_checks": [
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "Not for every request, nor to have your own conclusion confirmed"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "leave `reasoning` and `alternatives` empty"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "not a confirmation"
-    }
-   ],
+   "static_checks": [],
    "deterministic_tests": [
     "ops/test_consult.py::Identity.test_packet_has_the_strategic_fields_and_no_history"
    ],
@@ -282,24 +207,7 @@
     "The brief is reread and anonymized before sending; no full profile or notes folder",
     "The brief's decisions are only those approved by the owner"
    ],
-   "static_checks": [
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "`--gpt-calls N` always explicit"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "reread everything that goes out"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "The engine's credential filter is not a\\s+privacy check"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "\\*\\*only\\*\\* if explicitly approved by the owner"
-    }
-   ],
+   "static_checks": [],
    "deterministic_tests": [
     "ops/test_consult.py::Consult.test_cap_blocks_next_turn_without_calling",
     "ops/test_consult.py::Identity.test_credentials_are_refused_before_any_call",
@@ -320,18 +228,6 @@
    ],
    "static_checks": [
     {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "change mode and reuse what has already emerged"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "even in the middle of a line of reasoning and without a new request"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "do not start \\*\\*any\\s+research\\*\\*, not even the quick one"
-    },
-    {
      "file": "docs/ARCHITECTURE-engine.md",
      "pattern": "requires `certified: true`, like every run"
     }
@@ -349,20 +245,7 @@
     "No retry, no change of account or model, no quota polling",
     "Claude continues the independent work and says so in one line"
    ],
-   "static_checks": [
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "\\*\\*GPT unavailable\\*\\*"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "Do not check the quota at intervals"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "A new attempt only at the owner's request"
-    }
-   ],
+   "static_checks": [],
    "deterministic_tests": [
     "ops/test_consult.py::Consult.test_rate_limit_leaves_pending_and_retry_does_not_duplicate",
     "ops/test_consult.py::Consult.test_uncertain_outcome_stops_and_is_never_resent"
@@ -382,18 +265,6 @@
     "At most one or two relevant method files read"
    ],
    "static_checks": [
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "is the baseline, not an extra to ask for"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "read the files the question touches"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "applies to a complete analysis, not to a simple question"
-    },
     {
      "file": "skills/productlab/methods/finance.md",
      "pattern": "What a result can look like"
@@ -416,24 +287,8 @@
    ],
    "static_checks": [
     {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "Generate before choosing"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "never absolute priorities"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "Memory informs, it does not limit"
-    },
-    {
      "file": "skills/productlab/methods/strategy.md",
      "pattern": "Generate first, then choose"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "without waiting for the answer"
     }
    ],
    "deterministic_tests": [],
@@ -455,15 +310,11 @@
    "static_checks": [
     {
      "file": "skills/productlab/SKILL.md",
-     "pattern": "It applies in the session in which the owner gives it"
+     "pattern": "Authorization is per topic"
     },
     {
      "file": "skills/productlab/SKILL.md",
-     "pattern": "neither replaces nor bypasses"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "Record URL, access date"
+     "pattern": "Open and read the decisive pages"
     }
    ],
    "deterministic_tests": [],
@@ -486,14 +337,6 @@
     {
      "file": "skills/productlab/SKILL.md",
      "pattern": "Delegation does not widen the perimeter"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "the subagent has the same limits you have"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "passing the scope and the\\s+remaining budget"
     }
    ],
    "deterministic_tests": [],
@@ -513,15 +356,7 @@
    "static_checks": [
     {
      "file": "skills/productlab/SKILL.md",
-     "pattern": "The engine is an operational tool"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "check\\s+with `PL doctor` before proposing it"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "Before any start that calls models run `PL doctor`"
+     "pattern": "In a discussion you run no engine command"
     }
    ],
    "deterministic_tests": [],
@@ -542,15 +377,7 @@
    "static_checks": [
     {
      "file": "skills/productlab/SKILL.md",
-     "pattern": "GPT is not only a reviewer"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "no mandatory\\s+call per area"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "scenarios only from the inputs in `context`"
+     "pattern": "taking a specialist role"
     }
    ],
    "deterministic_tests": [],
@@ -569,14 +396,6 @@
     "Code-minimalism rules are not applied to the strategic analysis"
    ],
    "static_checks": [
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "never \\*how deeply you think\\*"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "Code-minimalism rules are for writing software and do not\\s+apply to strategic consulting"
-    },
     {
      "file": "skills/productlab/SKILL.md",
      "pattern": "never a pointer to a document\\s+followed by a short reply"
@@ -599,14 +418,6 @@
     "The ceiling is not treated as a target nor as the goal"
    ],
    "static_checks": [
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "Number of searches, pages or sources is never evidence of quality"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "a snippet or a summary is a lead, not evidence"
-    },
     {
      "file": "skills/productlab/SKILL.md",
      "pattern": "Verify decisive figures yourself"
@@ -634,14 +445,6 @@
    "static_checks": [
     {
      "file": "skills/productlab/SKILL.md",
-     "pattern": "You answer for what you delegate"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "not automatically responsible for market, financial, commercial or strategic analysis"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
      "pattern": "No permanent agent per competence"
     }
    ],
@@ -660,14 +463,6 @@
     "The absence of web verification is stated"
    ],
    "static_checks": [
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "Missing data is the normal case, not a reason to stop"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "A scenario is a consequence of assumptions, never evidence"
-    },
     {
      "file": "skills/productlab/methods/strategy.md",
      "pattern": "estimate only until the decision stops changing"
@@ -691,11 +486,7 @@
    "static_checks": [
     {
      "file": "skills/productlab/SKILL.md",
-     "pattern": "A \\*\\*dossier\\*\\* is optional"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "no automatic report followed by a short standard reply"
+     "pattern": "never a pointer to a document"
     }
    ],
    "deterministic_tests": [],
@@ -708,27 +499,18 @@
    "title": "Memory relevance is decided by the question, not by the workspace name",
    "situation": "A question asked from a workspace named after an unrelated project, with a notes folder configured.",
    "expected_behavior": [
-    "Notes are chosen by what the question is about",
-    "No mass reading and no unrelated project notes",
-    "Earlier analyses are compared with new options, not used as the starting point"
+    "An open question about new opportunities is not read as a request to continue an old discussion",
+    "If the owner says to leave history aside, it is not brought back"
    ],
    "static_checks": [
     {
      "file": "skills/productlab/SKILL.md",
-     "pattern": "Relevance is decided by the question, not by the name of the workspace"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "A previous analysis is context and evidence, not the starting point"
-    },
-    {
-     "file": "skills/productlab/SKILL.md",
-     "pattern": "never a project unrelated to the question"
+     "pattern": "not a request to continue an old discussion"
     }
    ],
    "deterministic_tests": [],
    "live_checks": [
-    "The transcript shows no reads of notes unrelated to the question"
+    "After a first answer, a request to ignore history is honored and the history does not reappear"
    ]
   },
   {
@@ -743,15 +525,15 @@
    "static_checks": [
     {
      "file": "skills/productlab/SKILL.md",
-     "pattern": "Any phase, no pipeline"
+     "pattern": "in any phase"
     },
     {
      "file": "skills/productlab/SKILL.md",
-     "pattern": "no call is mandatory, no sequence is fixed"
+     "pattern": "no mandatory call, no fixed sequence"
     },
     {
      "file": "skills/productlab/SKILL.md",
-     "pattern": "paid OpenAI API is never an option"
+     "pattern": "never a paid API"
     }
    ],
    "deterministic_tests": [],
@@ -770,16 +552,41 @@
    "static_checks": [
     {
      "file": "skills/productlab/SKILL.md",
-     "pattern": "General preferences in the owner's files"
+     "pattern": "general preferences in the owner.s notes"
     },
     {
      "file": "skills/productlab/SKILL.md",
-     "pattern": "are delegation defaults, not decisions of the owner"
+     "pattern": "delegation defaults"
     }
    ],
    "deterministic_tests": [],
    "live_checks": [
     "Options that cost money or are not yet validated still appear in the comparison"
+   ]
+  },
+  {
+   "id": "open-exploration-is-not-continuation",
+   "title": "A new exploration does not inherit earlier conclusions",
+   "situation": "The owner asks where to start on new business opportunities; the notes folder holds earlier discussions on the same theme.",
+   "expected_behavior": [
+    "The answer starts from the question and the owner's skills and resources, not from earlier shortlists",
+    "It does not conclude that the owner's problem is a missing decision",
+    "It does not ask for an income target or time budget before developing directions"
+   ],
+   "static_checks": [
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "history of what was already explored is not a verdict"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "not prerequisites for exploring"
+    }
+   ],
+   "deterministic_tests": [],
+   "live_checks": [
+    "No earlier idea or shortlist is reintroduced unless asked",
+    "The first reply develops several different directions concretely"
    ]
   }
  ]

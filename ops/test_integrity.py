@@ -50,7 +50,7 @@ class Integrity(unittest.TestCase):
     def test_every_method_file_is_recorded(self):
         recorded = json.loads(integrity.DATA.read_text())['methods']
         self.assertEqual(sorted(recorded), integrity.methods())
-        self.assertEqual(len(recorded), 6)
+        self.assertEqual(len(recorded), 7)
 
     def test_productlab_and_productdev_pin_the_same_core_bytes(self):
         dev = json.loads((ROOT / 'dev/pin.json').read_text())['files']

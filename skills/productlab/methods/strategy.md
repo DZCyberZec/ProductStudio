@@ -113,7 +113,7 @@ A discussion should open the problem up, not answer a narrow version of it.
 - Generalizing from one kind of business (a model, a sector, a size) to the whole category.
 
 ## What a result can look like
-Not a form to fill in. For a question of direction, develop in depth the two to four strongest options (who buys, what, how money is made, how it reaches them, why it could be big, what could break it, what
+Not a form to fill in. For a question of direction, develop in depth the strongest options (who buys, what, how money is made, how it reaches them, why it could be big, what could break it, what
 would change your mind) and say in a line what you left aside and why; add your own view conditional on the assumptions you name, and what would be worth learning next. In a discussion take only what
 changes the decision. For a product choice: the need, the starting point, the riskiest hypothesis and how it could be checked. Length follows the question, not a template.
 Generic example: "a tool for a profession" can be a subscription (recurring revenue, slow sale), a productized service (immediate revenue, does not scale), data sold to third parties (requires

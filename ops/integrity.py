@@ -21,7 +21,9 @@ def sha(path):
 
 
 def methods():
-    return sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / 'skills/productlab/methods').rglob('*') if p.is_file())
+    files = [p for p in (ROOT / 'skills/productlab/methods').rglob('*') if p.is_file()]
+    files.append(ROOT / 'skills/productlab/operations.md')  # the engine procedures, loaded only when the engine is used
+    return sorted(p.relative_to(ROOT).as_posix() for p in files)
 
 
 def review_accepts_sha(root=ROOT):
