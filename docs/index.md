@@ -6,6 +6,7 @@ ProductStudio is an open source project by [CyberZec](https://cyberzec.it), lice
 |---|---|
 | What the pieces are and how they fit | [architecture.md](architecture.md) |
 | Verified market and strategy research | [productlab.md](productlab.md) |
+| Evaluation of professional quality (rubric, briefs, live plan; not executed) | [evaluation/RUBRIC.md](evaluation/RUBRIC.md) |
 | ProductLab engine internals (development) | [ARCHITECTURE-engine.md](ARCHITECTURE-engine.md), [ACQUISITION.md](ACQUISITION.md) |
 | Product consulting and gated development | [productdev.md](productdev.md) |
 | Getting it running | [installation.md](installation.md) |

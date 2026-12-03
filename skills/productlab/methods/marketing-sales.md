@@ -28,7 +28,9 @@ Craft notes, not a checklist. Choose what is needed. For numbers and break-even 
 
 Worked example of funnel arithmetic (invented figures): 10,000 visitors, 4% sign up (400), 25% activate (100), 20% of those pay (20). Raising
 activation from 25% to 40% gives 400 × 0.40 × 0.20 = 32 payers (+60%); raising visit-to-sign-up from 4% to 5% gives 25 (+25%); raising payment from 20% to
-25% gives 25 (+25%). The leak that is largest in relative terms (activation) is the first to examine, and before any traffic is bought.
+25% gives 25 (+25%). Every step multiplies, so an equal relative gain in any step gives the same relative gain in payers; the question is which step can realistically improve the most
+for the least effort. Here activation (a +15-point gain is plausible when the first minutes of use are fixed) deserves the first look, before any traffic is bought. Losing 96% at
+sign-up is normal for cold traffic: the size of a loss is not a reason to work on that step.
 
 Worked comparison of channels (invented figures, a customer worth €32 of monthly margin). *Content*: €1,500 a month, nothing for six months, then 25 customers a month:
 €120 per customer over the first year (€18,000 for 150 customers), €60 once it matures, and it keeps working. *Paid search*: €3,000 a month, 1,200 clicks at €2.50,

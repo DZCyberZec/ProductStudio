@@ -77,8 +77,8 @@ Missing data is the normal case. Do not refuse a number and do not invent a prec
 (data, reported by an unverified source, assumption).
 - **Fermi estimate**: split the quantity into factors you can bound, give each a low and a high, multiply the ends. Example: clinics able to buy a
   scheduling add-on in a country: 20,000 clinics (a statistic to cite) × 25-45% with at least three practitioners (assumed) × 30-60% not locked into a
-  competing system (assumed) = about 1,500-5,400 prospects. If break-even needs 400 customers, the decision is the same at both ends of the range:
-  **estimate only until the decision stops changing**, then spend the effort elsewhere.
+  competing system (assumed) = about 1,500-5,400 prospects. If break-even needs 40 customers (under 3% even of the low end) the decision is the same at both ends of the range:
+  **estimate only until the decision stops changing**, then spend the effort elsewhere. If it needed 400 (7% to 27%), the estimate itself would be what to refine.
 - **Triangulate** with two independent routes (customers × price from the bottom, sector spend from the top, an analogous country scaled by size). If they
   fall within a factor of two or three, the order of magnitude is good enough to decide; if they do not, the gap shows which assumption to examine.
 - **Conditional recommendation**: "if the first-year retention is above 70%, build; below 50%, do not; in between, run the 60-day test", plus the cheapest way

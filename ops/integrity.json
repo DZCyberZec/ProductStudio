@@ -1,9 +1,9 @@
 {
   "methods": {
-    "skills/productlab/methods/finance.md": "7a901a5d6f461958b1ce7d628e20290a2df71ea87e0ba110cab6cb7f5c15bb01",
-    "skills/productlab/methods/market-intelligence.md": "e8fd8c914d15ea7ef07379d29aa3063bdcc358eb227e0bad42724324e7d327b7",
-    "skills/productlab/methods/marketing-sales.md": "06bbdac30fb074b6a9ff0cb668cb691ba6700794062da2bec1bd95ffa2686cd6",
-    "skills/productlab/methods/strategy.md": "d7a2a977eb7e8d1b4cd920ab093813c0ba7adcdf7c4a763386f1a3db1802d2fe"
+    "skills/productlab/methods/finance.md": "9f6d2b18ee91927fd90f6db7d828f396419a94f5277bf599c2235e020fa62dc4",
+    "skills/productlab/methods/market-intelligence.md": "97a6f8025fa683f28db4571191753f2d6d0c804946c21069c55810d1c7be8061",
+    "skills/productlab/methods/marketing-sales.md": "69b8038f8884b901d067c18f7cae869ef62cf7db7d793bebbfad1dee4ca7a9c4",
+    "skills/productlab/methods/strategy.md": "29e4bdb2cb32fad02384a87fa0a501c0bdd2465f1bea45c673ee7e59f456a8c4"
   },
   "core": {
     "ops/bridge.py": "76846ef409373019095266d110cec2999a88a0f80129e782042447cfed2c7028",

@@ -9,8 +9,8 @@ unverified source, estimate with assumptions), even if only in plain language. F
 - **Prefer bottom-up**: `potential customers × realistic penetration × average revenue per customer`. Top-down ("the market
   is worth X billion, 1% is enough") serves only as an order-of-magnitude check, never as the sole estimate.
 - Generic example: 40,000 firms in the country × €600 a year = €24M TAM; the 3,000 reachable through your channel and in your language
-  give a SAM of €1.8M; if within three years 30% of those reachable adopt a solution of this kind and you take 40% of them, the SOM is
-  €1.8M × 30% × 40% ≈ €216k. Keep the two factors separate (adoption of the category, your share): confusing them is the "1% is enough" mistake.
+  give a SAM of €1.8M; if within three years 30% of those reachable adopt a solution of this kind and you take 15% of them, the SOM is
+  €1.8M × 30% × 15% ≈ €81k. Keep the two factors separate (adoption of the category, your share): confusing them is the "1% is enough" mistake.
   The distance between TAM and SOM is the information.
 - State the unit and the year, distinguish customers from users, and show the range (conservative / base / high) on the two most uncertain factors.
 - **Willingness to pay**: the size of the need is not the size of the market. Look for prices already paid for substitutes, existing budgets,

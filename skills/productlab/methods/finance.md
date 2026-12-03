@@ -22,7 +22,7 @@ cash, risk and value: compare at least two different logics before choosing.
 
 Worked pricing example (invented figures). A tool saves a customer 6 hours a month at €30 an hour: €180 a month, €2,160 a year. The 10-20% heuristic gives €216-432 a year
 (€18-36 a month); a competitor charges €25 and the cost floor is €6 a month. Two prices are worth testing, €29 and €19, by asking for payment from ten prospects each. Break-even between them:
-€29 earns more than €19 as long as its conversion is at least 19 / 29 ≈ 66% of the conversion at €19.
+€29 brings more revenue than €19 if its conversion is at least 19 / 29 ≈ 66% of the conversion at €19, and more contribution margin (after the €6 floor) if it is at least 13 / 23 ≈ 57%. Ten prospects per price only show a direction, not a difference of that size: treat the result as a hint and repeat it.
 
 ## Unit economics
 - **Contribution margin** = revenue − variable costs per customer (hosting, payment, support, commissions, cost of goods sold).
@@ -52,8 +52,8 @@ Worked pricing example (invented figures). A tool saves a customer 6 hours a mon
 
 Worked sensitivity (invented base case): price €40 a month, margin 80% (€32), churn 3% a month, CAC €300. LTV = 32 / 0.03 ≈ €1,067; LTV/CAC ≈ 3.6; payback = 300 / 32 ≈ 9.4 months.
 Moving one variable by ±30%, holding the others: churn 3.9% → LTV ≈ €821, ratio 2.7; churn 2.1% → LTV ≈ €1,524, ratio 5.1. CAC €390 → ratio 2.7, payback 12.2 months; CAC €210 → ratio 5.1, payback 6.6.
-Price €52 → ratio 4.6; price €28 → ratio 2.5 and payback 13.4 months (assuming churn does not change, which is optimistic: a price change usually moves churn and conversion too). Thresholds: the ratio falls
-below 3 if monthly churn exceeds about 3.6% or CAC exceeds about €356. Churn and CAC matter equally here, so the first thing to verify is whichever is cheaper to measure.
+Price €52 → ratio 4.6; price €28 → ratio 2.5 and payback 13.4 months, assuming the margin stays 80% of the price (variable costs proportional to price) and that churn does not change, which is optimistic: a price change usually moves churn and conversion too. Thresholds: the ratio falls
+below 3 if monthly churn exceeds about 3.6%, or CAC exceeds about €356, or the price falls below about €34. Each of the three can cross it, so verify first the one that is cheapest to measure: the price by asking for payment, CAC by a small paid test, churn only over months.
 
 ## Quality of numbers
 - Label every input: **data** (with source), **reported** (unverified source), **assumption**. A model made entirely of assumptions is an exercise in

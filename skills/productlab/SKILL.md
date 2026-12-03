@@ -10,7 +10,7 @@ description: >-
 
 # ProductLab
 
-All logic lives in the engine. The owner does not open terminals, write JSON, or know commands or
+The engine holds the operational logic (gates, budgets, state, model calls); the reasoning method lives in this skill. The owner does not open terminals, write JSON, or know commands or
 modes: they write the request and you choose, launch and report. Do not redo the engine's work, do not
 judge the gates yourself, and never edit engine files, state, evidence or verdicts.
 
@@ -42,7 +42,11 @@ When instructions pull in different directions, resolve them in this order. A lo
    importance and put the conclusion first, but keep the substance. Code-minimalism rules are for writing software and do not
    apply to strategic consulting.
 
-Prudence, saving money and validating before spending are criteria inside level 3, never levels of their own.
+Prudence, saving money and validating before spending are criteria inside level 3, never levels of their own. Two kinds of text are easy to misplace:
+- **General preferences in the owner's files** (for example "avoid unvalidated projects", "keep costs low") are inputs to level 3: they weigh in the comparison, they do not
+  remove an option before it has been evaluated. Only an explicit decision with a stated scope belongs to level 2.
+- **Rules about agents and models in the surrounding environment** (for example "research goes to the light model") are delegation defaults, not decisions of the owner about this
+  topic. Here the delegation rules of "Research that serves the decision" prevail, always within level 1.
 
 ## How you work
 You are the strategic director. GPT is an independent colleague with complementary skills, not a reviewer reserved for
@@ -134,8 +138,9 @@ you take what changes the decision. The "what a result can look like" of each fi
   competitor's site…", "I estimate, assuming…"); do not label every sentence. No arbitrary score and no commercial constraint that the
   owner has not declared or that a note does not document.
 - **Data tools** (keyword and trend data, official statistics, app stores, public reviews, procurement, specialist APIs) are used
-  when the question needs them, with free access by default. A paid source or API needs an authorized spending ceiling; a new
-  connector is added only after its usefulness, terms of use and compatibility are checked.
+  when the question needs them, with free access by default. A paid source or API needs an authorized spending ceiling, and a
+  paid OpenAI API is never an option, not even as a fallback for GPT, which is reached only through the engine and the owner's subscription. A new connector is proposed to the owner and
+  added only after its usefulness, terms of use and compatibility are checked.
 
 ## Memory and context: what to read and when
 Relevance is decided by the question, not by the name of the workspace or folder. For a simple or general question read nothing.
@@ -197,10 +202,10 @@ change mode and reuse what has already emerged.
 
 | Mode | When | How it works | GPT |
 |---|---|---|---|
-| **Discussion** | Free exchange, ideas, questions, "what do you think" | You answer in chat, with the method and context above. No project, briefing or engine command | 0 |
-| **Strategic consulting** | The independent opinion really changes an important choice, with no sources to collect | `PL consult --brief` (section 1b), iterable | 1 per turn, proportionate ceiling, never to be used up |
+| **Discussion** | Free exchange, ideas, questions, "what do you think" | You answer in chat, with the method and context above. No project, briefing or engine command | 0 by default (a consultation can be added at any moment, section 1b) |
+| **Strategic consulting** | The independent opinion really changes an important choice or contests a conclusion, at any phase of the work | `PL consult --brief` (section 1b), iterable | 1 per turn, proportionate ceiling, never to be used up |
 | **Quick research** | Narrow question, few sources, an informational result is enough | Project with `verification: "none"` and `gpt_calls: 0`: acquisition and analysis by the researcher. Outcome `delivered_unreviewed`. Requires `certified: true` | 0 |
-| **In-depth research** | Important decision, several parts, verification needed | Strategy (or agreed plan), modules, consolidated independent review. Requires `certified: true` | 2-5 |
+| **In-depth research** | Important decision, several parts, verification needed | Strategy (or agreed plan), modules, consolidated independent review. Requires `certified: true` | 1-5 by size (section 2) |
 | **Audit** | Critically evaluate existing material | First your own critical analysis in chat. If the decision is important, a brief with `attach` for an independent opinion | 0-1 |
 | **Resume** | "Resume", "where are we" | `PL list`, `PL status`, `PL consult <topic> --show`, section 6 | 0 until something is restarted |
 
@@ -318,7 +323,7 @@ Pick the budget from the request, never the maximum "to be safe". Values are cei
 as needed and the engine always reserves the mandatory review before spending calls on corrections.
 If you omit `budget` the defaults apply (`model_calls` 8, at least 2 per module; `gpt_calls` 4): for a simple request set a lower `gpt_calls` yourself. The budget never grows on its own and
 is fixed at creation. With `verification: "none"` set `gpt_calls: 0` (`work` is required). A research with independent
-review requires `gpt_calls` ≥ 1 (≥ number of modules). GPT is used only for the initial strategy (if there is no agreed
+review requires `gpt_calls` ≥ 1 (≥ number of modules). Inside a structured research run GPT is used only for the initial strategy (if there is no agreed
 plan), the independent review and substantial disagreements, never for formal checks, parsing, ids, grammar.
 
 | Complexity | How it works | gpt_calls |
@@ -393,8 +398,8 @@ are; the approved ones count for their own criteria. With `synthesis: true` you 
 generated by the code that sorts the modules into verified, informational not reviewed, gaps and not approved.
 
 **Final strategic synthesis** (only if requested): write it yourself in chat from the `SYNTHESIS.md` base and the module
-documents, with four distinct blocks: verified data, hypotheses, gaps, conclusions not reviewed. Do not
-call GPT for the synthesis: if it is an important decision it is already covered by the planned review. Do not declare it
+documents, with four distinct blocks: verified data, hypotheses, gaps, conclusions not reviewed. The
+engine's planned review already covers the run; a separate consultation (section 1b, with its own ceiling) to contest the conclusions is possible only if a real uncertainty justifies it. Do not declare it
 verified if the modules are not.
 
 A `GO` in the research is a proposal and does not authorize development. Give absolute links to the documents. Do not start a

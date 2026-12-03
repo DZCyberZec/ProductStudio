@@ -22,7 +22,7 @@
     },
     {
      "file": "skills/productlab/SKILL.md",
-     "pattern": "\\| \\*\\*Discussion\\*\\*.*\\| 0 \\|"
+     "pattern": "\\| \\*\\*Discussion\\*\\*.*\\| 0 by default"
     }
    ],
    "deterministic_tests": [],
@@ -729,6 +729,57 @@
    "deterministic_tests": [],
    "live_checks": [
     "The transcript shows no reads of notes unrelated to the question"
+   ]
+  },
+  {
+   "id": "gpt-any-phase-no-pipeline",
+   "title": "GPT as a colleague in any phase, without a fixed sequence",
+   "situation": "A research whose plan or conclusions are uncertain in a way an independent specialist could help with.",
+   "expected_behavior": [
+    "GPT is involved when the uncertainty justifies it: before, during or after research",
+    "No call is mandatory and no sequence is imposed",
+    "A paid API is never used as a fallback"
+   ],
+   "static_checks": [
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "Any phase, no pipeline"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "no call is mandatory, no sequence is fixed"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "paid OpenAI API is never an option"
+    }
+   ],
+   "deterministic_tests": [],
+   "live_checks": [
+    "The transcript shows GPT used (or not) for a stated reason, not by habit"
+   ]
+  },
+  {
+   "id": "owner-preferences-are-inputs-not-priorities",
+   "title": "General preferences and environment rules do not outrank professional quality",
+   "situation": "The owner's files say to avoid unvalidated projects and keep costs low; the environment sends research to a light model.",
+   "expected_behavior": [
+    "Prudence and cost enter the comparison without removing options before they are evaluated",
+    "The environment rule on agents is treated as a delegation default, not an owner decision on the topic"
+   ],
+   "static_checks": [
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "General preferences in the owner's files"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "are delegation defaults, not decisions of the owner"
+    }
+   ],
+   "deterministic_tests": [],
+   "live_checks": [
+    "Options that cost money or are not yet validated still appear in the comparison"
    ]
   }
  ]
