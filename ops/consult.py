@@ -91,8 +91,12 @@ def read_brief(name):
     if not isinstance(brief, dict) or set(brief) - BRIEF_KEYS:
         raise GateError('Brief non valido: chiavi ammesse ' + ', '.join(sorted(BRIEF_KEYS)))
     for key in BRIEF_KEYS - {'decisions', 'attach'}:
+        value = brief.get(key)
+        light = key in ('alternatives', 'reasoning', 'open_points')
+        if light and isinstance(value, list) and all(isinstance(x, str) for x in value) and any(x.strip() for x in value):
+            brief[key] = '\n'.join('- ' + x.strip() for x in value if x.strip())  # a list of lines is a common slip: keep the content
         if key in brief and not isinstance(brief[key], str):
-            raise GateError(f'Brief non valido: {key} deve essere un testo')
+            raise GateError(f'Brief non valido: {key} deve essere un testo' + (' o un elenco di testi' if light else ''))
     for key in ('decisions', 'attach'):
         if key in brief and not (isinstance(brief[key], list) and all(isinstance(x, str) for x in brief[key])):
             raise GateError(f'Brief non valido: {key} deve essere un elenco di testi')

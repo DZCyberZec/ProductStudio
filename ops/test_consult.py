@@ -300,6 +300,18 @@ class Identity(Consult):
         (self.root / 'doc/storto.json').write_text(json.dumps({'question': 'q', 'extra': 1}))
         with self.assertRaisesRegex(GateError, 'chiavi ammesse'):
             consult.read_brief('doc/storto.json')
+        (self.root / 'doc/liste.json').write_text(json.dumps({'question': 'q', 'open_points': ['uno', 'due'], 'alternatives': ['A']}))
+        brief = consult.read_brief('doc/liste.json')  # lists of lines in text fields are kept, not rejected
+        self.assertEqual((brief['open_points'], brief['alternatives']), ('- uno\n- due', '- A'))
+        for name, body in (('vuota', {'question': 'q', 'context': []}), ('mista', {'question': 'q', 'open_points': ['a', 1]}),
+                           ('contesto', {'question': 'q', 'context': ['a']}),
+                           ('righe-vuote', {'question': 'q', 'open_points': ['', ' ']})):
+            (self.root / f'doc/{name}.json').write_text(json.dumps(body))
+            with self.assertRaisesRegex(GateError, 'deve essere un testo'):
+                consult.read_brief(f'doc/{name}.json')  # only the three lightweight fields accept a non-empty list of lines
+        (self.root / 'doc/numero.json').write_text(json.dumps({'question': 'q', 'reasoning': 3}))
+        with self.assertRaisesRegex(GateError, 'deve essere un testo'):
+            consult.read_brief('doc/numero.json')
 
     def test_wait_reads_engine_state_by_identity_and_a_timeout_is_not_a_failure(self):
         self.ask('Q1', context='C')

@@ -41,7 +41,7 @@ ACQUISITION_LOCK = {
     "certification.py": "fa08ae260e0535131d2f8b09b846998b3ad5d4c4ff85ed64a02eacd9232914e3",
     "test_certification.py": "2871ef52c9642d2ed2a52d8bceda5a1c52a2b2fd68d55f4bce644fd1d12626c4",
     "test_operational.py": "97b8ada6ba345278bf8f09a24e062ca6ad0a654266d43f75fa0c4bc996fda10f",
-    "consult.py": "a0d812904a019185c8525c7b8ac37cf0099edb876bee6f74b87b346ffd95c3de",
+    "consult.py": "4004d3ec109ef83f2f48514b597b756164387663521c47458fe35f2a0261513c",
     "integrity.json": "80ea3713f9c1f3bacf5b94baf1ff37cee070f7878aaf79b17f6d735000a76de6",
     "acceptance_scenarios.json": "12a46a4a565ebaa39540c64c8d74129ca0c650aeaef80d32af6f27a5feb3b59f",
     "test_docs.py": "b359ca6b0d4b9379e55b7575d68ceaf3d6bbe0b5aaad0840f7b99931edb9aa8b",
@@ -53,7 +53,7 @@ ACQUISITION_LOCK = {
     "schemas/consult-role.json": "a5c51fddd58ebeb345d3bc431c679bf5c8956548599cca47586c68acf5b7a915",
     "test_budget.py": "feaa81fdd4d0bbb6611e8dfd6212ccc5c68fc963a5d34de4adc92ec175af7f01",
     "test_autonomy.py": "ccba09daeb69006bc28c6bc2d8052f96ce4a3ff79b6941dea3589bac812046a6",
-    "test_consult.py": "9602cd535b44f5411f90f9dd169105b05a0ed1c69789accd91d046e0af0a9d6c",
+    "test_consult.py": "b53bbab9c8ffbc68d70128cc1fc4daab6f1ce29dbf53053d2359802791d09769",
     "test_memory.py": "a14f46e48365abbadf89fdb77bc14f78fec0b2852c5f425cf5b9391ed2756847",
 }
 SOURCE_FIELDS = {"url", "quote", "claim", "territory", "source_type"}

@@ -12,7 +12,7 @@
     "ops/schemas/strategy.json": "b5c07ee2c6b79e8a813c04af6a23770b33cd0d034f4e050ec4e8aab183be1860",
     "ops/schemas/assessment.json": "95627c4e2e69a29fae142b9f89dcfdc3fe56e0178b79b646064cd92973194383",
     "ops/agent-instructions.md": "f55272e82ff567d06a40d833763ddfad4bfd0d386e0afddc2f45e166adf5d72c",
-    "ops/sources.py": "efbd5d8a6a1aa64a07970ae388f54b905313874ebdc8b4ed00ceb8c352378715",
+    "ops/sources.py": "cf75bda211a11bc3754f204c51767d8d2261468bc26f0b315b5f1a1965429254",
     "ops/test_sources.py": "b8287d3df8d57ac177b999757c1c5649d653ec7e0d3a7d8ae06ca8d9c314e5dd",
     "ops/test_contracts.py": "70da59d3bebf15bd3788575b004c11527e527e6e659e7c50cc55cd88be8d2a80",
     "ops/test_pipeline.py": "c5c88fc23f2349d0f37c8e30cbcb5b12c36854f8038d2c144b8672adc2d0434a",
