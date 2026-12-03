@@ -1,0 +1,16 @@
+{
+  "methods": {
+    "skills/productlab/methods/finance.md": "4fd95d0863df2b02088346e998d1848cd88c4dff0c43d717224299c49c21bba0",
+    "skills/productlab/methods/market-intelligence.md": "6ce03cb6e7e5c81cffeccf3105a2c239c279f725d0e8a9e4e53857605c7a999a",
+    "skills/productlab/methods/marketing-sales.md": "12cd34755129131b004597b0e77c0058b29eefbc1151198cec9b1554f8d37bb9",
+    "skills/productlab/methods/strategy.md": "0e3179cc99d1263d3b7ee5dc3e2c04bad47c0bb4247c7b4714811c950c6afb18"
+  },
+  "core": {
+    "ops/bridge.py": "76846ef409373019095266d110cec2999a88a0f80129e782042447cfed2c7028",
+    "ops/gates.py": "060ef6e5bb4685a314eb7e38231c57ecc121623d2bfac75dbd2f946c7b795b41",
+    "ops/timeouts.json": "6ce5fbb9729410343465aebe7778b165ee62d89636929a3b0f5376275c72e4b4",
+    "ops/agent-instructions.md": "f55272e82ff567d06a40d833763ddfad4bfd0d386e0afddc2f45e166adf5d72c",
+    "ops/schemas/review-role.json": "688b5c556a7c535df2b9c61d66cffa4f87fe3e0bccb54282c1afb17726c9305e"
+  },
+  "review_accepts_sha256": "dbd11588d771afb746a599f42850336c95c3bd65ba0f9e10797825e2f668ae42"
+}

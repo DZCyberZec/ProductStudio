@@ -134,3 +134,16 @@ See `ops/ACQUISITION.md` (Remaining limits, items 0-13). In particular: no revie
 compatibility with ProductDev not verified (`ops/SHARED_WITH_PRODUCTDEV.md`).
 
 Note: the engine matches these governance headings and lines **literally, in Italian** (they are written by the owner in `studio/DECISIONS.md`). Translating them breaks the lookup silently; a future version may accept both languages.
+
+## Integrity and pins
+
+| Control | Covers | Fails when |
+|---|---|---|
+| ProductLab pin (`ops/installation.json`, checked against the git commit) | engine code, tests, skill, schemas | a listed file differs from the pinned commit: no run, no consultation |
+| `ACQUISITION_LOCK` (`ops/sources.py`) | acquisition subsystem, consult, memory, modules, integrity module and their tests | `doctor` reports the pin as not verified |
+| ProductDev pin (`dev/pin.json`) | the shared core files, `dev/`, the ProductDev skill | ProductDev refuses to run |
+| `ops/integrity.json` (informational, `doctor` field `integrity`) | the four methodology files; the shared core and `review_accepts` as they were when the components were joined | reported only, never blocks |
+
+`python3 scripts/regen_pins.py --check` lists stale derived hashes; without `--check` it rewrites them (lock, pin manifest, ProductDev pin,
+methods). It is bookkeeping, not certification: it runs no test and writes no evidence. Changing the shared core on purpose needs
+`--accept-core-change`, so that ProductDev is never affected by accident. `tests/test_pins_current.py` fails when a hash is stale.

@@ -42,6 +42,8 @@ ACQUISITION_LOCK = {
     "test_certification.py": "2871ef52c9642d2ed2a52d8bceda5a1c52a2b2fd68d55f4bce644fd1d12626c4",
     "test_operational.py": "97b8ada6ba345278bf8f09a24e062ca6ad0a654266d43f75fa0c4bc996fda10f",
     "consult.py": "a0d812904a019185c8525c7b8ac37cf0099edb876bee6f74b87b346ffd95c3de",
+    "integrity.py": "f8c7d3b4bd83c82607dc35f6204f7ffccc523cc800b220c4d60d8a0a19d75ef6",
+    "test_integrity.py": "cd5b097879adbfc0f7727d306d3c145e2e6e4711f4c454a68a64332ff55016a6",
     "memory.py": "aee92b23f2a3224da52c73dcefe3a4549f9f4c3a604235c9bd0d9b6f7326493a",
     "schemas/consult-role.json": "a5c51fddd58ebeb345d3bc431c679bf5c8956548599cca47586c68acf5b7a915",
     "test_budget.py": "feaa81fdd4d0bbb6611e8dfd6212ccc5c68fc963a5d34de4adc92ec175af7f01",

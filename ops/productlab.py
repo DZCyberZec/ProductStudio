@@ -18,6 +18,7 @@ from acquisition import archive, collect, connectors, limits
 from bridge import CallTimeout, RateLimitError, authenticate, environment
 from gates import GateError, confined, verify_git_baseline
 from sources import fetch_public, verify_acquisition
+import integrity
 
 
 def engine_status():
@@ -37,6 +38,7 @@ def engine_status():
     except (GateError, OSError, ValueError, KeyError) as error:
         result.setdefault('pin_ok', False)
         result.update(certified=False, reason=str(error))
+    result['integrity'] = integrity.report()  # informational: methods and shared core, see ops/integrity.py
     return result
 
 
