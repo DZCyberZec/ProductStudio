@@ -82,3 +82,5 @@ and a test workspace with the skill under the name `productlab-next`. It never t
 and its working data. There is no in-place upgrade. To update, install a new copy next to the old one with other folder names, copy over the `projects/<topic>` folders you want to keep (they are plain
 files; consultation state resumes from them), point the workspace's `.claude/settings.json` (`PRODUCTSTUDIO_HOME`) at the new home, and remove the old copy yourself when you no longer need it.
 Separating code from state (a configurable state directory) is a known improvement for a later phase.
+
+**Notes and memory.** The rule on reading the owner's notes is part of `SKILL.md`, so any installation of the skill carries it. The test workspace also gets a `CLAUDE.md` with the same scope; whether the skill alone suffices against a global read-the-index instruction has not been verified (see `docs/evaluation/FINDINGS-run2.md`).

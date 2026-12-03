@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 Work towards 0.3.0 (technical consolidation of ProductLab and ProductDev; not released, not professionally validated).
 
+### Changed (ProductLab essential skill, candidate cf44df9)
+- `SKILL.md` reduced to identity, standards, memory, GPT, research and authorizations; engine procedures moved to `skills/productlab/operations.md`; new bounded memory rule; installer writes a scoped `CLAUDE.md` in the test workspace.
+- Observations and their limits: `docs/evaluation/FINDINGS-run2.md` (not a certification).
+
 ### Added (F2, ProductLab import)
 - ProductLab engine subsystems: strategic consultations (`consult`), project memory, operational modules, the acquisition subsystem (`ops/acquisition/`), per-installation certification (`certification.py`) and their deterministic tests.
 - Strategic skill with four methodology documents (`skills/productlab/methods/`: strategy, market-intelligence, marketing-sales, finance), in English.
