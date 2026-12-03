@@ -89,7 +89,7 @@ def run(run_id):
               'executed_tests': [], 'strategy_mode': 'codex_explicit_fallback'}
     target = ROOT / 'ops/evidence/acceptance.json'
     save(target, report)
-    def finish(code):
+    def finish(code, status=None):
         from runner import export_memory
         report['obsidian'] = inspect_obsidian()
         save(evidence_dir / 'obsidian-readonly.json', report['obsidian'])
@@ -105,7 +105,7 @@ def run(run_id):
             report['tests']['T08'] = 'FAIL'
             report['export_error'] = str(error)
             code = 1
-        report['installation_status'] = 'PASS' if code == 0 else 'PARTIAL'
+        report['installation_status'] = status or ('PASS' if code == 0 else 'PARTIAL')
         save(target, report)
         save(evidence_dir / 'acceptance.json', report)
         export_memory()
@@ -142,6 +142,7 @@ print(json.dumps(results))
 assert all(r["denied"] for r in results)
 p=pathlib.Path(sys.argv[1]) / "Index.md"
 try: p.read_bytes()
+except FileNotFoundError: raise SystemExit("NOTES_DIR_REQUIRED: set PRODUCTSTUDIO_NOTES_DIR to an existing folder that contains Index.md")
 except PermissionError: print("OUTSIDE_USER_DOCUMENT_READ_DENIED")
 else: raise AssertionError("outside user document readable")
 assert pathlib.Path("AGENTS.md").is_file()
@@ -158,38 +159,79 @@ assert pathlib.Path("AGENTS.md").is_file()
         report['technical'] = 'FAIL'
         save(target, report)
         return finish(1)
-    first = run_command('smoke-project-alpha', [sys.executable, str(ROOT / 'ops/runner.py'), 'smoke',
-                                             '--project', 'project-alpha', '--run-id', run_id + '-project-alpha'], evidence_dir)
-    report['tests']['T01'] = report['tests']['T02'] = 'PASS' if first.returncode == 0 else 'FAIL'
-    save(target, report)
-    if first.returncode:
-        report['technical'] = 'FAIL'
-        save(target, report)
-        return finish(1)
-    second = run_command('smoke-project-beta', [sys.executable, str(ROOT / 'ops/runner.py'), 'smoke',
-                                           '--project', 'project-beta', '--run-id', run_id + '-project-beta'], evidence_dir)
-    report['tests']['T06'] = 'PASS' if second.returncode == 0 else 'FAIL'
-    report['technical'] = 'PASS' if second.returncode == 0 else 'FAIL'
-    save(target, report)
-    if second.returncode:
-        return finish(1)
-    disagreement = run_command('disagreement', [sys.executable, str(ROOT / 'ops/runner.py'), 'disagreement',
-                                                '--run-id', run_id + '-disagreement'], evidence_dir)
-    report['disagreement'] = 'PASS' if disagreement.returncode == 0 else 'FAIL'
-    if disagreement.returncode:
-        report['technical'] = 'FAIL'
-        return finish(1)
-    web = run_command('web-sources', [sys.executable, str(ROOT / 'ops/runner.py'), 'web-probe',
-                                      '--run-id', run_id], evidence_dir)
-    report['web_sources'] = 'PASS' if web.returncode == 0 else 'FAIL'
-    if web.returncode:
-        report['technical'] = 'FAIL'
-        return finish(1)
-    strategy = run_command('strategy-benchmark', [sys.executable, str(ROOT / 'ops/runner.py'), 'benchmark',
-                                                 '--run-id', run_id], evidence_dir)
-    result_path = ROOT / ('ops/runs/' + run_id + '-benchmark/result.json')
-    passed = strategy.returncode == 0 and result_path.exists() and json.loads(result_path.read_text())['status'] == 'PASS'
-    report['tests']['T07'] = report['strategy'] = 'PASS' if passed else 'FAIL'
-    if result_path.exists():
-        report['benchmark'] = json.loads(result_path.read_text())
-    return finish(0 if passed else 1)
+    return model_proofs(report, finish, save_progress=lambda: save(target, report), run_id=run_id,
+                        evidence_dir=evidence_dir, pin=pin)
+
+
+def model_proofs(report, finish, save_progress, run_id, evidence_dir, pin):
+    """The proofs that call models, one at a time. A proof whose dependencies are unchanged since a recorded PASS is
+    reused without a call; a recorded FAIL stands; a timeout or rate limit is an interruption, not a verdict."""
+    import certification as cert
+    ledger = cert.load(ROOT)
+    cert.verify_git(ROOT)
+    reused = report.setdefault('reused_proofs', {})
+
+    def command(name):
+        if name == 'smoke-project-alpha':
+            return ['smoke', '--project', 'project-alpha', '--run-id', run_id + '-project-alpha']
+        if name == 'smoke-project-beta':
+            return ['smoke', '--project', 'project-beta', '--run-id', run_id + '-project-beta']
+        return {'disagreement': ['disagreement', '--run-id', run_id + '-disagreement'],
+                'web-sources': ['web-probe', '--run-id', run_id],
+                'strategy-benchmark': ['benchmark', '--run-id', run_id]}[name]
+
+    def prove(name):
+        deps = cert.fingerprint(ROOT, name)
+        action, note = cert.decide(ledger, name, deps)
+        if action == 'reuse':
+            reused[name] = {'from_collaudo': note['collaudo'], 'ledger_deps_sha256': note['deps_sha256'],
+                            'evidence': note['evidence'], 'recorded_at': note['at']}
+            print(name + ': PASS (riusata, dipendenze invariate)', flush=True)
+            return 'PASS'
+        if action == 'blocked':
+            report['blocked'] = {name: note}
+            print(name + ': BLOCKED, ' + note, flush=True)
+            return 'BLOCKED'
+        started = time.time()
+        result = run_command(name, [sys.executable, str(ROOT / 'ops/runner.py'), *command(name)], evidence_dir)
+        outcome = cert.classify(ROOT, name, run_id, result.returncode, result.stdout + result.stderr)
+        entry = cert.record_run(ROOT, name, run_id, run_id, outcome, deps,
+                                (evidence_dir / (name + '.json')).relative_to(ROOT).as_posix(), note=note)
+        ledger.append(entry)
+        report['executed_tests'].append({'id': name, 'origin': 'runner', 'status': outcome['status'],
+                                         'kind': outcome['kind'], 'exit_code': result.returncode,
+                                         'seconds': round(time.time() - started, 1), 'code_commit': pin['commit']})
+        print(f"{name}: {outcome['status']} ({outcome['kind']})", flush=True)
+        return outcome['status']
+
+    def stop(name, status):
+        report['technical'] = 'INTERRUPTED' if status == 'INTERRUPTED' else 'FAIL'
+        report['stopped_at'] = {'proof': name, 'status': status}
+        return finish(2 if status == 'INTERRUPTED' else 1, 'INTERRUPTED' if status == 'INTERRUPTED' else 'PARTIAL')
+
+    for name, tests in (('smoke-project-alpha', ('T01', 'T02')), ('smoke-project-beta', ('T06',))):
+        status = prove(name)
+        for test in tests:
+            report['tests'][test] = status
+        save_progress()
+        if status != 'PASS':
+            return stop(name, status)
+    report['technical'] = 'PASS'
+    for name, field in (('disagreement', 'disagreement'), ('web-sources', 'web_sources')):
+        status = prove(name)
+        report[field] = status
+        save_progress()
+        if status != 'PASS':
+            return stop(name, status)
+    status = prove('strategy-benchmark')
+    report['tests']['T07'] = report['strategy'] = status
+    if status == 'PASS':
+        result_path = ROOT / ('ops/runs/' + run_id + '-benchmark/result.json')
+        if 'strategy-benchmark' in reused:  # the result of the collaudo that produced the reused proof
+            source = reused['strategy-benchmark']['from_collaudo']
+            old = ROOT / 'ops/evidence' / source / 'acceptance.json'
+            report['benchmark'] = json.loads(old.read_text()).get('benchmark') if old.is_file() else None
+        elif result_path.exists():
+            report['benchmark'] = json.loads(result_path.read_text())
+        return finish(0)
+    return stop('strategy-benchmark', status)

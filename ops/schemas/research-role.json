@@ -83,6 +83,10 @@
           "source_type": {
             "type": "string",
             "minLength": 1
+          },
+          "evidence_id": {
+            "type": "string",
+            "minLength": 1
           }
         },
         "required": [
@@ -95,7 +99,56 @@
         "additionalProperties": false
       },
       "minItems": 1,
-      "maxItems": 10
+      "maxItems": 60
+    },
+    "evidence_requests": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "properties": {
+          "op": {
+            "type": "string",
+            "enum": [
+              "find",
+              "item",
+              "section"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "terms": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "maxItems": 8
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "length": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "op"
+        ],
+        "additionalProperties": false
+      }
     }
   },
   "required": [

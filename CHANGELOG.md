@@ -4,7 +4,16 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
-Nothing yet.
+Work towards 0.3.0 (technical consolidation of ProductLab and ProductDev; not released, not professionally validated).
+
+### Added (F2, ProductLab import)
+- ProductLab engine subsystems: strategic consultations (`consult`), project memory, operational modules, the acquisition subsystem (`ops/acquisition/`), per-installation certification (`certification.py`) and their deterministic tests.
+- Strategic skill with four methodology documents (`skills/productlab/methods/`: strategy, market-intelligence, marketing-sales, finance), in English.
+- Acceptance scenarios (documentary checks only; live behaviour is not verified) and engine documents (`docs/ARCHITECTURE-engine.md`, `docs/ACQUISITION.md`).
+- Synthetic test fixtures replace the private captured data.
+
+### Known limits
+- Technical tests only. No professional-quality validation, no certification of the combined tree (`certified` is false by design).
 
 ## [0.2.0-experimental.1] - 2026-12-02 (pre-release, `experimental` branch)
 

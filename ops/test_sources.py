@@ -110,11 +110,11 @@ class SourcesTest(unittest.TestCase):
                 self.verify()
 
     def test_http_status_body_limit_and_compression_reject(self):
-        oversized = self.response(body=b"x" * (sources.MAX_BODY + 1))
+        oversized = self.response(body=b"x" * (sources.BOUNDS["bytes_per_response"]["html"] + 1))
         compressed = self.response()
         compressed.headers["Content-Encoding"] = "gzip"
         for response in (self.response(status=403), self.response(body=b""), oversized, compressed,
-                         self.response(content_type="application/json")):
+                         self.response(content_type="application/zip")):
             self.opener.open.return_value = response
             with self.subTest(response=response), self.assertRaises(GateError):
                 self.verify()
@@ -187,7 +187,7 @@ class SourcesTest(unittest.TestCase):
         answers = self.dns.return_value
 
         def delayed_dns(*args, **kwargs):
-            clock[0] = 31.0
+            clock[0] = sources.TOTAL_TIMEOUT + 1.0
             return answers
 
         with patch("sources.time.monotonic", side_effect=lambda: clock[0]):
@@ -199,7 +199,7 @@ class SourcesTest(unittest.TestCase):
             clock[0] = 0.0
 
             def slow_chunk(size):
-                clock[0] = 31.0
+                clock[0] = sources.TOTAL_TIMEOUT + 1.0
                 return b"x"
 
             self.opener.open.return_value.read1.side_effect = slow_chunk
@@ -285,10 +285,10 @@ class SourcesTest(unittest.TestCase):
         self.assertEqual(rejected[0]["error"], "Fonte o citazione assente dai risultati WebFetch")
         self.assertEqual(set(rejected[0]), {"url", "quote", "claim", "error", "reason", "required_correction"})
         self.assertEqual(rejected[0]["url"], bad["url"])
-        self.opener.open.return_value = self.response(content_type="application/json")
+        self.opener.open.return_value = self.response(content_type="application/zip")
         verified, rejected = sources.review_sources(self.root, self.folder, self.receipt, [self.source])
         self.assertEqual(verified, [])
-        self.assertIn("HTML", rejected[0]["required_correction"])
+        self.assertIn("formati", rejected[0]["required_correction"])
 
     def test_verified_proof_is_reused_without_http_only_while_intact(self):
         proof = self.verify()[0]

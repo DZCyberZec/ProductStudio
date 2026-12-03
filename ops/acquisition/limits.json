@@ -1,0 +1,16 @@
+{
+  "bytes_per_response": {"html": 4194304, "text": 4194304, "json": 8388608, "csv": 16777216, "pdf": 20971520},
+  "research_total_bytes": 157286400,
+  "research_requests": 300,
+  "research_records": 5000,
+  "pages_per_query": 20,
+  "pdf_pages": 300,
+  "text_chars": 4000000,
+  "evidence_chars": 40000,
+  "review_page_chars": 30000,
+  "quote_window_chars": 2000,
+  "http_seconds": 60,
+  "query_calls": 30,
+  "query_chars": 150000,
+  "query_chars_per_call": 12000
+}

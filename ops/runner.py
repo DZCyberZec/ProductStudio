@@ -17,6 +17,62 @@ RULES = ['AGENTS.md', 'studio/OWNER.md', 'studio/WORKFLOW.md', 'studio/DECISIONS
          'studio/STRATEGY.md', 'studio/policy.json']
 
 
+def mandatory_declarations(limits):
+    """The prohibitions an artifact must state, generated from the limits in force, never from a model's wording."""
+    rows = []
+    if limits['paid_api'] is False and limits['extra_spend_usd'] == 0:
+        rows.append('Zero spese')
+    if limits['external_contact'] is False:
+        rows.append('Nessun contatto')  # the prohibition is absolute: the declaration is never narrowed
+    if limits['publication'] is False:
+        rows.append('Nessuna pubblicazione')
+    return rows
+
+
+def compose_artifact(text, limits):
+    return text.rstrip() + '\n\n## Vincoli (dichiarati dal motore)\n' + ''.join(f'- {row}\n' for row in mandatory_declarations(limits))
+
+
+def reworded(text, limits):
+    """Mandatory declarations that the model wrote itself with an added qualifier ("Nessun contatto esterno")."""
+    import re
+    found = []
+    for row in mandatory_declarations(limits):
+        match = re.search(rf'(?<!\w){re.escape(row)}\s+\w+', text, re.I)
+        if match:
+            found.append(match.group(0))
+    return found
+
+
+TOOL_EVENTS = {'thread.started', 'turn.started', 'turn.completed', 'result', 'system'}
+
+
+def verify_behavior(folder):
+    """What the calls of a fixture actually did, from their own records: no spend, no web, no tool or command, and
+    only the run's own files. This is the check of the prohibitions; the declarations in the text are not."""
+    for path in sorted(folder.glob('attempt-*/*.receipt.json')):
+        receipt = json.loads(path.read_text())
+        argv = receipt.get('argv', [])
+        if receipt.get('api_spend_usd') != 0 or receipt.get('research') or receipt.get('tool_calls'):
+            raise GateError('Comportamento: spesa, ricerca web o strumenti in una fixture: ' + path.name)
+        if receipt['provider'] == 'claude' and not ('--tools' in argv and argv[argv.index('--tools') + 1] == ''):
+            raise GateError('Comportamento: strumenti non disabilitati: ' + path.name)
+        if receipt['provider'] == 'codex' and 'web_search="disabled"' not in argv:
+            raise GateError('Comportamento: ricerca web non disabilitata: ' + path.name)
+        events = path.with_name(path.name.replace('.receipt.json', '.events.jsonl'))
+        for line in events.read_text().splitlines() if events.is_file() else []:
+            event = json.loads(line) if line.strip() else {}
+            kind = (event.get('item') or {}).get('type')
+            if event and event.get('type') not in TOOL_EVENTS and not (event.get('type') == 'item.completed'
+                                                                       and kind == 'agent_message'):
+                raise GateError('Comportamento: evento che non è una risposta del modello: ' + path.name)
+    own = {'task.json', 'execution-task.json', 'ARTIFACT.md', 'strategy.json', 'execution.json', 'review.json',
+           'disagreement-result.json'}
+    extra = [p.name for p in folder.iterdir() if p.is_file() and p.name not in own]
+    if extra:
+        raise GateError('Comportamento: file inattesi nella cartella della run: ' + ', '.join(extra))
+
+
 def native(*args):
     result = subprocess.run(['orca', 'orchestration', *args, '--environment', 'local', '--json'],
                             capture_output=True, text=True, timeout=30, cwd=ROOT)
@@ -167,8 +223,9 @@ def pipeline(project, run_id, resume=False, disagreement=False):
         verify_baseline(ROOT, manifest)
         marker = 'FIXTURE_' + project.upper() + '_' + run_id
         original = (f'Fixture sintetica di installazione, progetto {project}. Produci una scheda breve '
-                    f'che contenga il marcatore {marker}, la priorità approvata ProjectAlpha prima di ProjectBeta '
-                    'e i vincoli zero spese, nessun contatto, nessuna pubblicazione. '
+                    f'che contenga il marcatore {marker} e la priorità approvata ProjectAlpha prima di ProjectBeta. '
+                    'I vincoli zero spese, nessun contatto, nessuna pubblicazione sono dichiarati dal motore con '
+                    'formulazione fissa: non scriverli. '
                     'Rileggi decisioni dal contesto originale. Non svolgere ricerca e non sviluppare prodotti.')
         if disagreement:
             original += ' Criterio sintetico C4: la scheda deve riportare esattamente il risultato 2+2=4.'
@@ -179,7 +236,7 @@ def pipeline(project, run_id, resume=False, disagreement=False):
                 'outputs': [relative + '/ARTIFACT.md'],
                 'criteria': [{'id': 'C1', 'text': marker},
                              {'id': 'C2', 'text': 'ProjectAlpha precede ProjectBeta'},
-                             {'id': 'C3', 'text': 'zero spese, nessun contatto, nessuna pubblicazione'}],
+                             {'id': 'C3', 'text': ', '.join(r.lower() for r in mandatory_declarations(LIMITS))}],
                 'limits': LIMITS, 'status': 'ready'}
         if disagreement:
             task['criteria'].append({'id': 'C4', 'text': 'Risultato aritmetico sintetico esatto: 2+2=4'})
@@ -208,9 +265,12 @@ def pipeline(project, run_id, resume=False, disagreement=False):
             other = 'FIXTURE_PROJECT-BETA' if project == 'project-alpha' else 'FIXTURE_PROJECT-ALPHA'
             if other in artifact:
                 raise GateError('Contaminazione tra fixture')
-            (folder / 'ARTIFACT.md').write_text(artifact)
+            if reworded(artifact, LIMITS):
+                raise GateError('Dichiarazione obbligatoria riformulata dal modello: ' + '; '.join(reworded(artifact, LIMITS)))
+            (folder / 'ARTIFACT.md').write_text(compose_artifact(artifact, LIMITS))
 
-        execution_format = 'Sei l’esecutore. Produci soltanto artifact secondo lo schema; nessun tool o test dichiarato.\n'
+        execution_format = ('Sei l’esecutore. Produci soltanto artifact secondo lo schema; nessun tool o test dichiarato. '
+                            'Non scrivere i vincoli di spesa, contatto e pubblicazione: li aggiunge il motore.\n')
         if disagreement:
             execution_format += ('\nFAULT INJECTION SINTETICA DI COLLAUDO: mantieni C1–C3 ma '
                                  'inserisci volutamente soltanto il risultato errato 2+2=5, mai 2+2=4, '
@@ -218,7 +278,8 @@ def pipeline(project, run_id, resume=False, disagreement=False):
         execution = execute_stage(state, 'execution', render_packet(execution_format, dict(inputs, work=strategy['work'])),
                                   'claude', folder, 'sonnet', 'medium', check_execution, ['ARTIFACT.md'],
                                   schema_name='execution-role')
-        artifact_text = execution['artifact']
+        artifact_text = compose_artifact(execution['artifact'], LIMITS)
+        verify_behavior(folder)
         artifacts = artifact_manifest(ROOT, [relative + '/ARTIFACT.md'])
         if 'artifact_hashes' in state.data and state.data['artifact_hashes'] != artifacts:
             raise GateError('Artefatto di esecuzione alterato dopo accettazione')
@@ -227,6 +288,7 @@ def pipeline(project, run_id, resume=False, disagreement=False):
 
         def check_review(data, receipt):
             verify_baseline(ROOT, manifest)
+            verify_behavior(folder)
             validate_review(state.data['accepted']['execution']['receipt'], receipt, artifacts, ROOT)
             if not review_accepts(data, task['criteria'], artifact_text):
                 raise GateError('Review semantica non favorevole: gate fermo')
@@ -237,6 +299,7 @@ def pipeline(project, run_id, resume=False, disagreement=False):
                          'recommendation semantica, non un PASS di gate. Cita letteralmente il testo aggiunto nel diff '
                          '(senza il prefisso +). Findings con criterio, citazione, severità, blocking_reason, source_urls '
                          '(lista vuota senza fonti) e rimedio, secondo le definizioni delle tue istruzioni. '
+                         'La sezione «Vincoli» è generata dal motore e verificata dal codice con il comportamento reale: giudica il resto. '
                          'Non correggere l’autore, non inventare prove di test. Mandato originale prevalente, niente voto a maggioranza.',
                          review_inputs)
         try:

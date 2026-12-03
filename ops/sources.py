@@ -1,7 +1,6 @@
 """Match cited excerpts to Claude tool results and independent public HTTPS bodies."""
 from datetime import datetime, timezone
 import hashlib
-from html.parser import HTMLParser
 import http.client
 import ipaddress
 import json
@@ -17,11 +16,41 @@ from urllib.parse import urljoin, urlsplit, urlunsplit
 from urllib.request import HTTPRedirectHandler, HTTPSHandler, ProxyHandler, Request, build_opener
 import uuid
 
+from acquisition import limits, parse
 from gates import GateError, confined, sha
 
-MAX_BODY = 1024 * 1024
-TOTAL_TIMEOUT = 30
+BOUNDS = limits.load()
+TOTAL_TIMEOUT = BOUNDS['http_seconds']
+DEFAULT_MAX_SOURCES, CEILING_SOURCES = 10, 60
+# The acquisition subsystem is part of the certified engine: this file is pinned, and it pins these.
+ACQUISITION_LOCK = {
+    "acquisition/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "acquisition/archive.py": "71625721c96b96748319cda3709b10f22d7b708ac716c4cdc71996a642d50b50",
+    "acquisition/browser.py": "f2585f3c13b2ef539a13cb55ee89585b7c7ed509aafdeccc0b05e513359d25fc",
+    "acquisition/catalog.json": "d6ccb648e774273cee58f50db9a000506c20f00f8ed5642d361434c4a5748cae",
+    "acquisition/collect.py": "6e6dc2b4447c3a82ba78589f88e981204e994287f91c8945d926a387826238e2",
+    "acquisition/connectors.py": "2d2515d7c851c24515f9e93f2efcee2b1f39357686cdab3cb681b7776b837172",
+    "acquisition/excerpts.py": "b5102e073a88439139fbedd41b2d07b55cb380630b84e93906c72f0f012381ee",
+    "acquisition/limits.json": "8a235962eb4c2e81570e7f5b6aac065e491ce056674824ddf56d8ad1b56a0a25",
+    "acquisition/limits.py": "bb0bfbe6da61b799d5f18e2dfba33cca48de94fa84c235f68ebcbc5e878d7924",
+    "acquisition/parse.py": "3f5a922cf2b93141e0d7c50d7eebf3e31fed22f895f9fe659b9f16886158bb02",
+    "acquisition/query.py": "c26cc382ee5869a849240f2bdbd9dbf31dd871e520d0783a84460f9d7ca27752",
+    "acquisition/strategy.py": "aa56016ece0f4256df4d7cd4538664f6cf28a63978bc4836c614ae32bf2d14ff",
+    "modules.py": "0e9d308e6785bb6923d57f01a6aadb369b494b82816d90664eba83e4ec6c5a11",
+    "test_acquisition.py": "23900ae75626690d2a820a1737ec90a3d46bc72e83d6583b6b5f31977a8a566a",
+    "certification.py": "fa08ae260e0535131d2f8b09b846998b3ad5d4c4ff85ed64a02eacd9232914e3",
+    "test_certification.py": "2871ef52c9642d2ed2a52d8bceda5a1c52a2b2fd68d55f4bce644fd1d12626c4",
+    "test_operational.py": "97b8ada6ba345278bf8f09a24e062ca6ad0a654266d43f75fa0c4bc996fda10f",
+    "consult.py": "a0d812904a019185c8525c7b8ac37cf0099edb876bee6f74b87b346ffd95c3de",
+    "memory.py": "aee92b23f2a3224da52c73dcefe3a4549f9f4c3a604235c9bd0d9b6f7326493a",
+    "schemas/consult-role.json": "a5c51fddd58ebeb345d3bc431c679bf5c8956548599cca47586c68acf5b7a915",
+    "test_budget.py": "feaa81fdd4d0bbb6611e8dfd6212ccc5c68fc963a5d34de4adc92ec175af7f01",
+    "test_autonomy.py": "ccba09daeb69006bc28c6bc2d8052f96ce4a3ff79b6941dea3589bac812046a6",
+    "test_consult.py": "9602cd535b44f5411f90f9dd169105b05a0ed1c69789accd91d046e0af0a9d6c",
+    "test_memory.py": "8dcabdd0ffa57ac4fe0fa466877205dc23baff044a5f22c3bc73ed91ac0de054",
+}
 SOURCE_FIELDS = {"url", "quote", "claim", "territory", "source_type"}
+OPTIONAL_SOURCE_FIELDS = {"evidence_id"}
 # Rejection feedback for the correction attempt: (error prefix, reason, required correction).
 FEEDBACK = (
     ("URL fonte", "L'URL non è HTTPS pubblico senza credenziali",
@@ -29,18 +58,26 @@ FEEDBACK = (
     ("Fonte o citazione assente dai risultati WebFetch",
      "La citazione non compare letteralmente nel risultato WebFetch di quell'URL (WebFetch può parafrasare)",
      "Riapri con WebFetch chiedendo il passaggio esatto e copia una citazione breve e letterale, oppure rimuovi la fonte"),
-    ("Formato fonte non testuale", "Il controllo indipendente accetta solo HTML o testo semplice, non JSON o PDF",
-     "Trova la stessa informazione in una pagina HTML o testo, oppure rimuovi la fonte"),
+    ("Formato fonte non supportato", "Il motore legge HTML, testo, JSON, CSV e PDF",
+     "Trova la stessa informazione in uno di questi formati, oppure rimuovi la fonte"),
     ("Citazione assente dalla conferma HTTP",
      "Il testo servito al GET indipendente non contiene la citazione (contenuto diverso o generato via JavaScript)",
      "Cita testo presente nell'HTML statico di una pagina verificabile, oppure rimuovi la fonte"),
 )
 OTHER_FEEDBACK = ("Il controllo di sicurezza o disponibilità del GET HTTPS indipendente è fallito",
-                  "Sostituisci con una fonte HTTPS pubblica disponibile, testuale ed entro 1 MiB, oppure rimuovi la fonte")
+                  "Sostituisci con una fonte HTTPS pubblica disponibile ed entro i limiti di acquisizione, oppure rimuovi la fonte")
 
 
-def normalized(text):
-    return " ".join(text.split())
+normalized = parse.normalized
+
+
+def verify_acquisition():
+    """Every file of the subsystem is exactly the one this pinned module declares."""
+    ops = Path(__file__).resolve().parent
+    present = {"acquisition/" + p.name for p in (ops / "acquisition").iterdir() if p.suffix in (".py", ".json")}
+    if not present <= set(ACQUISITION_LOCK) or any(
+            not (ops / n).is_file() or sha(ops / n) != h for n, h in ACQUISITION_LOCK.items()):
+        raise GateError("Sottosistema di acquisizione diverso da quello fissato dal motore")
 
 
 def digest(data):
@@ -106,30 +143,7 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-class PageText(HTMLParser):
-    def __init__(self):
-        super().__init__(convert_charrefs=True)
-        self.parts = []
-        self.hidden = 0
-
-    def handle_starttag(self, tag, attrs):
-        if tag in ("script", "style", "noscript"):
-            self.hidden += 1
-        if not self.hidden and tag in ("p", "div", "br", "li", "h1", "h2", "h3", "tr", "section"):
-            self.parts.append(" ")
-
-    def handle_endtag(self, tag):
-        if tag in ("script", "style", "noscript") and self.hidden:
-            self.hidden -= 1
-        if not self.hidden and tag in ("p", "div", "li", "h1", "h2", "h3", "tr", "section"):
-            self.parts.append(" ")
-
-    def handle_data(self, data):
-        if not self.hidden:
-            self.parts.append(data)
-
-
-def fetch_public(url):
+def fetch_public(url, *, data=None, headers=None, text=True):
     # shortcut: macOS/main thread; replace only when a multiplatform workflow is required.
     if threading.current_thread() is not threading.main_thread() or not hasattr(signal, "setitimer"):
         raise GateError("Deadline HTTPS non disponibile in questo contesto")
@@ -143,13 +157,14 @@ def fetch_public(url):
     signal.signal(signal.SIGALRM, expired)
     try:
         signal.setitimer(signal.ITIMER_REAL, TOTAL_TIMEOUT)
-        return _fetch_public(url, time.monotonic() + TOTAL_TIMEOUT)
+        return _fetch_public(url, time.monotonic() + TOTAL_TIMEOUT, data, headers, text)
     finally:
         signal.setitimer(signal.ITIMER_REAL, 0)
         signal.signal(signal.SIGALRM, handler)
 
 
-def _fetch_public(url, deadline):
+def _fetch_public(url, deadline, data=None, headers=None, text_wanted=True):
+    """data makes it a POST: only catalog connectors use it, and a POST never follows redirects."""
     redirects = []
     for hop in range(4):
         if time.monotonic() >= deadline:
@@ -160,8 +175,9 @@ def _fetch_public(url, deadline):
         if remaining <= 0:
             raise GateError("Deadline HTTPS totale superata")
         opener = build_opener(ProxyHandler({}), NoRedirect(), PinnedHTTPS(address))
-        request = Request(url, headers={"User-Agent": "ProductLab-source-check/1.0",
-                                       "Accept": "text/html,text/plain", "Accept-Encoding": "identity"})
+        request = Request(url, data=data, headers={"User-Agent": "ProductLab-source-check/1.0",
+                                                   "Accept": parse.ACCEPT, "Accept-Encoding": "identity",
+                                                   **(headers or {})})
         try:
             try:
                 response = opener.open(request, timeout=min(15, remaining))
@@ -171,7 +187,7 @@ def _fetch_public(url, deadline):
                 status = response.status
                 if status in (301, 302, 303, 307, 308):
                     location = response.headers.get("Location")
-                    if hop == 3 or not location:
+                    if hop == 3 or not location or data is not None:
                         raise GateError("Redirect fonte eccessivo o incompleto")
                     redirects.append(url)
                     url = urljoin(url, location)
@@ -181,32 +197,35 @@ def _fetch_public(url, deadline):
                 if response.headers.get("Content-Encoding", "identity").lower() != "identity":
                     raise GateError("Codifica compressa fonte non autorizzata")
                 content_type = response.headers.get_content_type()
-                if content_type not in ("text/html", "application/xhtml+xml", "text/plain"):
-                    raise GateError("Formato fonte non testuale")
+                try:
+                    kind = parse.kind_of(content_type)
+                except parse.ParseError as error:
+                    raise GateError(str(error)) from error
+                limit = BOUNDS["bytes_per_response"][kind]
                 body = bytearray()
                 while True:
                     if time.monotonic() >= deadline:
                         raise GateError("Deadline HTTPS totale superata")
-                    chunk = response.read1(min(65536, MAX_BODY + 1 - len(body)))
+                    chunk = response.read1(min(65536, limit + 1 - len(body)))
                     if time.monotonic() >= deadline:
                         raise GateError("Deadline HTTPS totale superata")
                     if not chunk:
                         break
                     body.extend(chunk)
-                    if len(body) > MAX_BODY:
-                        raise GateError("Fonte oltre limite 1 MiB")
+                    if len(body) > limit:
+                        raise GateError(f"Fonte oltre limite di {limit} byte per {kind}")
                 body = bytes(body)
-                decoded = body.decode(response.headers.get_content_charset() or "utf-8", errors="replace")
-                if content_type == "text/plain":
-                    text = normalized(decoded)
-                else:
-                    parser = PageText()
-                    parser.feed(decoded)
-                    text = normalized("".join(parser.parts))
-                if not text:
+                if not body:
                     raise GateError("Fonte HTTP vuota")
-                return {"status": status, "final_url": url, "fetched_at": timestamp(),
-                        "redirects": redirects, "body": body, "text": text}
+                charset = response.headers.get_content_charset() or "utf-8"
+                page = {"status": status, "final_url": url, "fetched_at": timestamp(), "redirects": redirects,
+                        "body": body, "kind": kind, "content_type": content_type, "charset": charset}
+                if text_wanted:
+                    try:
+                        page["text"] = parse.to_text(kind, body, charset, BOUNDS)
+                    except parse.ParseError as error:
+                        raise GateError(str(error)) from error
+                return page
         except (OSError, URLError, LookupError, http.client.HTTPException) as error:
             raise GateError("Conferma HTTPS fonte fallita") from error
     raise GateError("Limite redirect fonte")
@@ -298,8 +317,34 @@ def reuse_proof(root, proof, source):
     return {**proof, **{k: source[k] for k in ("claim", "territory", "source_type")}, "carried_over": True}
 
 
-def review_sources(root, folder, receipt, sources, carried=()):
-    """Check each source on its own: (verified proofs, structured rejections)."""
+def evidence_match(archive, items, url, quote, evidence_id=None):
+    """The item the engine itself acquired whose archived text holds the quote.
+
+    Several records may share one address, so a citation is bound to an item id: it is required whenever
+    more than one item has that URL, and the quote must then be in that very item."""
+    same = [item for item in items if public_url(item["url"])[0] == url]
+    if evidence_id is not None:
+        chosen = next((item for item in items if item["id"] == evidence_id), None)
+        if chosen is None or chosen not in same:
+            raise GateError("evidence_id sconosciuto o di un altro URL: " + str(evidence_id))
+        same = [chosen]
+    elif len(same) > 1:
+        raise GateError("Più prove condividono questo URL: indica evidence_id")
+    for item in same:
+        try:
+            if quote in normalized(archive.text(item)):
+                return item
+        except (OSError, ValueError) as error:
+            raise GateError("Prova già verificata non più integra") from error
+    if evidence_id is not None:
+        raise GateError("Citazione assente dal record indicato da evidence_id")
+    return None
+
+
+def review_sources(root, folder, receipt, sources, carried=(), evidence=None, max_sources=DEFAULT_MAX_SOURCES):
+    """Check each source on its own: (verified proofs, structured rejections).
+
+    evidence is (archive, items) acquired by the engine before the model ran."""
     root = Path(root).resolve()
     folder = Path(folder)
     folder = folder if folder.is_absolute() else root / folder
@@ -311,22 +356,31 @@ def review_sources(root, folder, receipt, sources, carried=()):
         events = [json.loads(line) for line in events_bytes.decode().splitlines() if line.strip()]
     except (ValueError, KeyError, OSError, TypeError) as error:
         raise GateError("Provenienza fonti non valida") from error
-    if not isinstance(sources, list) or not 1 <= len(sources) <= 10:
-        raise GateError("Richieste da 1 a 10 fonti")
+    # Verified sources already in the pool never compete with new ones for room.
+    allowed = min(max_sources + len(carried), CEILING_SOURCES)
+    if not isinstance(sources, list) or not 1 <= len(sources) <= allowed:
+        raise GateError(f"Richieste da 1 a {allowed} fonti")
     for source in sources:
-        if not isinstance(source, dict) or set(source) != SOURCE_FIELDS or any(not isinstance(value, str) or not value.strip() for value in source.values()):
+        if not isinstance(source, dict) or not SOURCE_FIELDS <= set(source) <= SOURCE_FIELDS | OPTIONAL_SOURCE_FIELDS or any(not isinstance(value, str) or not value.strip() for value in source.values()):
             raise GateError("Schema semantico fonte non valido")
     excerpts = tool_excerpts(events)
     proof_folder = confined(root, (folder / "source-proofs").relative_to(root).as_posix())
     proof_folder.mkdir(parents=True, exist_ok=True)
-    reusable = {(proof["url"], normalized(proof["quote"])): proof for proof in carried}
+    reusable = {(proof["url"], normalized(proof["quote"]), proof.get("evidence_id")): proof for proof in carried}
     verified, rejected, cache = [], [], {}
     for source in sources:
         try:
             url = public_url(source["url"])[0]
             quote = normalized(source["quote"])
-            if (url, quote) in reusable:
-                verified.append(reuse_proof(root, reusable[url, quote], source))
+            if (url, quote, source.get("evidence_id")) in reusable:
+                verified.append(reuse_proof(root, reusable[url, quote, source.get("evidence_id")], source))
+                continue
+            item = evidence_match(*evidence, url, quote, source.get("evidence_id")) if evidence else None
+            if source.get("evidence_id") and not item:
+                raise GateError("evidence_id senza prove acquisite dal motore")
+            if item:
+                verified.append(engine_proof(root, proof_folder, evidence[0], item, source, url, consulted_at,
+                                             events_path, events_bytes))
                 continue
             matches = [(identity, content) for identity, observed, content in excerpts
                        if observed == url and quote in normalized(content)]
@@ -367,6 +421,25 @@ def review_sources(root, folder, receipt, sources, carried=()):
     return verified, rejected
 
 
+def engine_proof(root, proof_folder, archive, item, source, url, consulted_at, events_path, events_bytes):
+    """Proof pointing at the immutable archive: no copy, same integrity checks as every other proof."""
+    paths = archive.paths(item)
+    files = {"body": paths["body"], "text": paths["text"], "tool_excerpt": paths["text"]}
+    provenance = item["provenance"]
+    metadata = {**source, "url": url, "consulted_at": consulted_at, "tool_use_id": None,
+                "tool_proof_type": "engine evidence: " + provenance["method"], "evidence_id": item["id"],
+                "events_path": events_path.relative_to(root).as_posix(), "events_sha256": digest(events_bytes),
+                "http_status": provenance.get("status"), "final_url": provenance.get("final_url", url),
+                "fetched_at": provenance.get("fetched_at"), "redirects": provenance.get("redirects", []),
+                "files": {key: path.relative_to(root).as_posix() for key, path in files.items()},
+                "sha256": {key: digest(path.read_bytes()) for key, path in files.items()}}
+    metadata_path = proof_folder / ("evidence-" + uuid.uuid4().hex + ".json")
+    with metadata_path.open("x") as stream:
+        json.dump(metadata, stream, ensure_ascii=False, indent=2)
+    metadata["metadata_path"] = metadata_path.relative_to(root).as_posix()
+    return metadata
+
+
 def verify_sources(root, folder, receipt, sources):
     verified, rejected = review_sources(root, folder, receipt, sources)
     if rejected:
@@ -396,10 +469,11 @@ def unsupported_urls(data, accepted):
     return sorted(found)
 
 
-def evidence_review(root, folder, receipt, data, previous=None):
+def evidence_review(root, folder, receipt, data, previous=None, evidence=None, max_sources=DEFAULT_MAX_SOURCES):
     """One research output: reusable proofs, rejections and URLs written without an accepted source."""
     previous = previous or {}
-    verified, rejected = review_sources(root, folder, receipt, data["sources"], previous.get("pool", []))
+    verified, rejected = review_sources(root, folder, receipt, data["sources"], previous.get("pool", []),
+                                        evidence, max_sources)
     pool = {(p["url"], normalized(p["quote"])): p for p in previous.get("pool", [])}
     for proof in verified:
         pool.setdefault((proof["url"], normalized(proof["quote"])), {k: v for k, v in proof.items() if k != "carried_over"})
@@ -410,5 +484,8 @@ def evidence_review(root, folder, receipt, data, previous=None):
                 if r in rejected or r["url"].rstrip("/") not in covered}
     events = [json.loads(line) for line in confined(Path(root).resolve(), receipt["events_path"]).read_text().splitlines()
               if line.strip()]
-    return {"verified": verified, "rejected": rejected, "unsupported_references": unsupported_urls(data, accepted),
+    cited = {s["url"].rstrip("/") for s in data["sources"]}
+    dropped = sorted({p["url"] for p in previous.get("pool", []) if p["url"].rstrip("/") not in cited})
+    return {"verified": verified, "rejected": rejected, "dropped_verified_sources": dropped,
+            "unsupported_references": unsupported_urls(data, accepted),
             "pool": list(pool.values()), "excluded": list(excluded.values()), "visited_pages": visited_pages(events)}

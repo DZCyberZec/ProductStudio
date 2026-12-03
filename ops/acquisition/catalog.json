@@ -1,0 +1,429 @@
+{
+  "ted": {
+    "title": "TED, appalti pubblici UE sopra soglia (API ufficiale)",
+    "method": "api",
+    "tags": [
+      "procurement",
+      "tenders",
+      "public-demand"
+    ],
+    "territories": [
+      "EU"
+    ],
+    "params": {
+      "query": "espressione di ricerca esperta TED"
+    },
+    "caveats": [
+      "Solo avvisi pubblicati su TED: il sotto soglia nazionale manca.",
+      "FT cerca nel testo pieno: la pertinenza va controllata sul singolo avviso.",
+      "Alcuni avvisi non hanno descrizione nell'API."
+    ],
+    "request": {
+      "url": "https://api.ted.europa.eu/v3/notices/search",
+      "body": {
+        "query": "{query}",
+        "limit": "{page_size}",
+        "page": "{page}",
+        "fields": [
+          "publication-number",
+          "publication-date",
+          "notice-type",
+          "buyer-name",
+          "buyer-country",
+          "notice-title",
+          "title-lot",
+          "description-lot",
+          "description-proc",
+          "deadline-receipt-tender-date-lot",
+          "estimated-value-lot",
+          "estimated-value-cur-lot",
+          "total-value",
+          "total-value-cur",
+          "winner-name"
+        ]
+      }
+    },
+    "pagination": {
+      "type": "page",
+      "page_size": 100
+    },
+    "records": "notices",
+    "total": "totalNoticeCount",
+    "partial_flag": "timedOut",
+    "id": "publication-number",
+    "cite_url": "https://ted.europa.eu/en/notice/-/detail/{publication-number}",
+    "languages": [
+      "eng",
+      "ita",
+      "fra",
+      "deu"
+    ],
+    "fields": [
+      "publication-number",
+      "publication-date",
+      "notice-type",
+      "buyer-name",
+      "buyer-country",
+      "notice-title",
+      "title-lot",
+      "description-proc",
+      "description-lot",
+      "deadline-receipt-tender-date-lot",
+      "estimated-value-lot",
+      "estimated-value-cur-lot",
+      "total-value",
+      "total-value-cur",
+      "winner-name"
+    ],
+    "essential": [
+      "publication-number",
+      "publication-date",
+      "buyer-name",
+      "buyer-country",
+      "notice-title"
+    ]
+  },
+  "boamp": {
+    "title": "BOAMP, avvisi di gara francesi (open data DILA)",
+    "method": "api",
+    "tags": [
+      "procurement",
+      "tenders",
+      "public-demand"
+    ],
+    "territories": [
+      "FR"
+    ],
+    "params": {
+      "where": "filtro ODSQL, per esempio search(\"termine\") AND dateparution>=date'2021-01-01'"
+    },
+    "caveats": [
+      "Pubblicazioni del bollettino: non include tutti gli acquisti sotto soglia.",
+      "L'API non va oltre i primi 10000 risultati di una query."
+    ],
+    "request": {
+      "url": "https://boamp-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/boamp/records?where={where}&order_by=idweb&limit={page_size}&offset={offset}"
+    },
+    "pagination": {
+      "type": "offset",
+      "page_size": 100
+    },
+    "records": "results",
+    "total": "total_count",
+    "id": "idweb",
+    "cite_url": "https://www.boamp.fr/pages/avis/?q=idweb:{idweb}",
+    "fields": [
+      "idweb",
+      "objet",
+      "nomacheteur",
+      "dateparution",
+      "datelimitereponse",
+      "nature_libelle",
+      "famille_libelle",
+      "type_procedure",
+      "titulaire",
+      "descripteur_libelle",
+      "url_avis"
+    ],
+    "essential": [
+      "idweb",
+      "objet",
+      "nomacheteur",
+      "dateparution",
+      "nature_libelle",
+      "titulaire"
+    ]
+  },
+  "usaspending": {
+    "title": "USAspending, aggiudicazioni federali USA (API ufficiale)",
+    "method": "api",
+    "tags": [
+      "procurement",
+      "contracts",
+      "public-demand"
+    ],
+    "territories": [
+      "US"
+    ],
+    "params": {
+      "keywords": "lista di frasi in OR",
+      "start_date": "AAAA-MM-GG",
+      "end_date": "AAAA-MM-GG",
+      "award_type_codes": "A,B,C,D per i contratti; i grant vanno interrogati a parte"
+    },
+    "caveats": [
+      "Solo aggiudicazioni federali: niente gare aperte (SAM.gov) né spesa statale o privata.",
+      "Dati dal 2007-10-01."
+    ],
+    "request": {
+      "url": "https://api.usaspending.gov/api/v2/search/spending_by_award/",
+      "body": {
+        "filters": {
+          "keywords": "{keywords}",
+          "award_type_codes": "{award_type_codes}",
+          "time_period": [
+            {
+              "start_date": "{start_date}",
+              "end_date": "{end_date}"
+            }
+          ]
+        },
+        "fields": [
+          "Award ID",
+          "Recipient Name",
+          "Award Amount",
+          "Awarding Agency",
+          "Awarding Sub Agency",
+          "Description",
+          "Start Date",
+          "End Date"
+        ],
+        "limit": "{page_size}",
+        "page": "{page}",
+        "sort": "Award ID",
+        "order": "asc"
+      }
+    },
+    "count": {
+      "url": "https://api.usaspending.gov/api/v2/search/spending_by_award_count/",
+      "body": {
+        "filters": {
+          "keywords": "{keywords}",
+          "award_type_codes": "{award_type_codes}",
+          "time_period": [
+            {
+              "start_date": "{start_date}",
+              "end_date": "{end_date}"
+            }
+          ]
+        }
+      },
+      "path": "results.contracts"
+    },
+    "pagination": {
+      "type": "page",
+      "page_size": 100
+    },
+    "records": "results",
+    "has_next": "page_metadata.hasNext",
+    "id": "generated_internal_id",
+    "cite_url": "https://www.usaspending.gov/award/{generated_internal_id}",
+    "fields": [
+      "Award ID",
+      "Recipient Name",
+      "Award Amount",
+      "Awarding Agency",
+      "Awarding Sub Agency",
+      "Description",
+      "Start Date",
+      "End Date"
+    ],
+    "essential": [
+      "Award ID",
+      "Recipient Name",
+      "Award Amount",
+      "Awarding Agency"
+    ]
+  },
+  "apple-search": {
+    "title": "App Store, ricerca applicazioni (iTunes Search API)",
+    "method": "api",
+    "tags": [
+      "app-store",
+      "competitors",
+      "pricing"
+    ],
+    "territories": [
+      "storefront"
+    ],
+    "params": {
+      "term": "testo cercato",
+      "country": "codice storefront di due lettere"
+    },
+    "caveats": [
+      "Massimo 200 risultati senza paginazione: non è un censimento del mercato.",
+      "Valutazioni e numero di voti non sono download né ricavi."
+    ],
+    "request": {
+      "url": "https://itunes.apple.com/search?term={term}&country={country}&entity=software&limit=200"
+    },
+    "pagination": {
+      "type": "none",
+      "cap": 200
+    },
+    "records": "results",
+    "total": "resultCount",
+    "id": "trackId",
+    "cite_url": "request",
+    "fields": [
+      "trackId",
+      "trackName",
+      "sellerName",
+      "primaryGenreName",
+      "formattedPrice",
+      "currency",
+      "averageUserRating",
+      "userRatingCount",
+      "contentAdvisoryRating",
+      "releaseDate",
+      "currentVersionReleaseDate",
+      "version",
+      "trackViewUrl",
+      "description"
+    ],
+    "essential": [
+      "trackId",
+      "trackName",
+      "sellerName",
+      "primaryGenreName",
+      "formattedPrice",
+      "averageUserRating",
+      "userRatingCount"
+    ]
+  },
+  "apple-lookup": {
+    "title": "App Store, schede per identificativo e storefront (iTunes Lookup API)",
+    "method": "api",
+    "tags": [
+      "app-store",
+      "competitors",
+      "pricing"
+    ],
+    "territories": [
+      "storefront"
+    ],
+    "params": {
+      "ids": "identificativi separati da virgola",
+      "country": "codice storefront di due lettere"
+    },
+    "caveats": [
+      "Un identificativo assente in uno storefront non prova che il prodotto non esista altrove.",
+      "Il prezzo non comprende gli acquisti in-app."
+    ],
+    "request": {
+      "url": "https://itunes.apple.com/lookup?id={ids}&country={country}"
+    },
+    "pagination": {
+      "type": "none"
+    },
+    "records": "results",
+    "total": "resultCount",
+    "id": "trackId",
+    "expected_ids": "ids",
+    "cite_url": "request",
+    "fields": [
+      "trackId",
+      "trackName",
+      "sellerName",
+      "primaryGenreName",
+      "formattedPrice",
+      "currency",
+      "averageUserRating",
+      "userRatingCount",
+      "contentAdvisoryRating",
+      "releaseDate",
+      "currentVersionReleaseDate",
+      "version",
+      "languageCodesISO2A",
+      "description",
+      "releaseNotes"
+    ],
+    "essential": [
+      "trackId",
+      "trackName",
+      "sellerName",
+      "primaryGenreName",
+      "formattedPrice",
+      "averageUserRating",
+      "userRatingCount"
+    ]
+  },
+  "apple-reviews": {
+    "title": "App Store, recensioni recenti (feed JSON RSS)",
+    "method": "api",
+    "tags": [
+      "app-store",
+      "reviews",
+      "user-feedback"
+    ],
+    "territories": [
+      "storefront"
+    ],
+    "params": {
+      "id": "identificativo dell'app",
+      "country": "codice storefront di due lettere",
+      "sort": "mostrecent oppure mosthelpful"
+    },
+    "caveats": [
+      "Al massimo 10 pagine da 50: è un campione recente, non tutte le recensioni.",
+      "Campione autoselezionato: non misura prevalenze.",
+      "I nomi degli autori non vengono estratti."
+    ],
+    "request": {
+      "url": "https://itunes.apple.com/{country}/rss/customerreviews/page={page}/id={id}/sortby={sort}/json"
+    },
+    "pagination": {
+      "type": "page",
+      "page_size": 50,
+      "max_pages": 10
+    },
+    "records": "feed.entry",
+    "id": "id.label",
+    "cite_url": "request",
+    "fields": {
+      "review_id": "id.label",
+      "rating": "im:rating.label",
+      "date": "updated.label",
+      "app_version": "im:version.label",
+      "title": "title.label",
+      "text": "content.label"
+    },
+    "essential": [
+      "review_id",
+      "rating",
+      "date",
+      "title"
+    ]
+  },
+  "anac-bdncp": {
+    "title": "ANAC BDNCP, cruscotto Appalti (consultazione manuale)",
+    "method": "manual",
+    "manual_url": "https://dati.anticorruzione.it/superset/dashboard/appalti/",
+    "tags": [
+      "procurement",
+      "contracts",
+      "public-demand"
+    ],
+    "territories": [
+      "IT"
+    ],
+    "params": {
+      "term": "testo cercato nell'oggetto del bando"
+    },
+    "caveats": [
+      "Il portale respinge i client non browser e l'acquisizione automatica con il browser è disabilitata: si consulta a mano o tramite un'interfaccia ufficialmente autorizzata.",
+      "Dati come ricevuti dalle stazioni appaltanti, non validati (avviso del portale).",
+      "I CIG di adesione ad accordi quadro non sono inclusi."
+    ],
+    "hosts": [
+      "dati.anticorruzione.it"
+    ],
+    "url": "https://dati.anticorruzione.it/superset/dashboard/appalti/",
+    "recipe": {
+      "ready_text": "OGGETTO BANDO",
+      "settle_seconds": 15,
+      "field_heading": "OGGETTO BANDO",
+      "value_param": "term",
+      "apply_button": "Applica i filtri",
+      "result_seconds": 25,
+      "total_label": "Numero Procedure",
+      "value_label": "Valore base d'Asta",
+      "table_header": [
+        "CIG",
+        "OGGETTO"
+      ],
+      "id": "CIG",
+      "match_column": "OGGETTO"
+    }
+  }
+}

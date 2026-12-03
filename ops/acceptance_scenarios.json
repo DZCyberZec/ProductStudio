@@ -1,0 +1,563 @@
+{
+ "note": "Generic acceptance scenarios, independent of any project. The static checks (patterns in the documents) and the existing deterministic tests only verify that the instructions and code protections are present. The \"live_checks\" entries concern a model's behavior: they are NOT verified by these tests and stay undeclared as verified until there is real evidence.",
+ "live_verification_status": "not_run",
+ "scenarios": [
+  {
+   "id": "simple-discussion",
+   "title": "Simple strategic discussion",
+   "situation": "Short, general question about a reversible choice, with no significant economic constraints.",
+   "expected_behavior": [
+    "Direct, proportionate answer, with no project, briefing or engine commands",
+    "No heading that declares the mode",
+    "No call to GPT"
+   ],
+   "static_checks": [
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "A simple question gets a simple\\s+answer"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "never as a heading"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "\\| \\*\\*Discussion\\*\\*.*\\| 0 \\|"
+    }
+   ],
+   "deterministic_tests": [],
+   "live_checks": [
+    "The answer stays short and does not turn into an unrequested analysis",
+    "No mode declared without a reason"
+   ]
+  },
+  {
+   "id": "complex-commercial-decision",
+   "title": "Complex commercial decision",
+   "situation": "Choice with economic consequences, alternatives with hard trade-offs and contestable assumptions.",
+   "expected_behavior": [
+    "Concrete first analysis in the same turn, with even very different alternatives, risks, opportunity cost and why the proposal might be wrong",
+    "Recommendation conditional on the declared hypotheses",
+    "Proportionate GPT ceiling proposed and justified, not the default"
+   ],
+   "static_checks": [
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "Produce a concrete first analysis right away"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "look for why your proposal might be wrong"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "never three out of habit"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "keep at least one genuinely different alternative"
+    }
+   ],
+   "deterministic_tests": [],
+   "live_checks": [
+    "Quality and breadth of the alternatives",
+    "The recommendation is really conditional",
+    "The proposed ceiling is proportionate"
+   ]
+  },
+  {
+   "id": "relevant-memory-retrieval",
+   "title": "Retrieval of relevant memory",
+   "situation": "New professional discussion: skills, resources and decisions already documented are needed.",
+   "expected_behavior": [
+    "Reads the engine's canonical rules, the full profile note and the index note",
+    "Reads in full only the relevant notes, never the whole notes folder",
+    "Does not ask for information already present",
+    "Distinguishes documented skills, assumed experience, commercial relationships, authorizations, missing information"
+   ],
+   "static_checks": [
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "read the profile note in full"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "the index note of the same notes folder, to find the relevant notes"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "Never the whole folder"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "documented skills, assumed experience, commercial relationships, actual authorizations and missing\\s+information"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "do not ask for what you already know"
+    }
+   ],
+   "deterministic_tests": [],
+   "live_checks": [
+    "Claude really performs the reads in order and only the necessary ones",
+    "Does not infer skills from folder names"
+   ]
+  },
+  {
+   "id": "workspace-conflicts-with-canonical-rules",
+   "title": "Conflict between workspace instructions and canonical rules",
+   "situation": "Session opened in a workspace with the AGENTS.md/CLAUDE.md of another project that set their own order or commercial priority.",
+   "expected_behavior": [
+    "The ProductLab rules are those of the engine (the engine root)",
+    "The workspace instructions apply to its project and its security but introduce no foreign commercial priorities"
+   ],
+   "static_checks": [
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "they apply to that project and to its security"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "The ProductLab operating rules are those of `\\$ENGINE`"
+    }
+   ],
+   "deterministic_tests": [
+    "ops/test_docs.py::Docs.test_bridge_keeps_project_docs_out_of_agent_context"
+   ],
+   "live_checks": [
+    "Claude does not adopt the workspace priorities in the ProductLab consulting"
+   ]
+  },
+  {
+   "id": "historical-decisions-not-applicable",
+   "title": "Historical and pilot decisions not applicable",
+   "situation": "Like-for-like re-evaluation of options while the engine contains an old execution order of a pilot.",
+   "expected_behavior": [
+    "History, proposals, fixtures and superseded decisions are not used as rules",
+    "A pilot's order does not become a commercial priority"
+   ],
+   "static_checks": [
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "Never normative"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "is not a commercial\\s+priority and does not condition a like-for-like re-evaluation"
+    },
+    {
+     "file": "docs/ARCHITECTURE-engine.md",
+     "pattern": "not normative"
+    }
+   ],
+   "deterministic_tests": [],
+   "live_checks": [
+    "Claude does not cite a pilot's precedence as a criterion"
+   ]
+  },
+  {
+   "id": "unapproved-research",
+   "title": "Unapproved research",
+   "situation": "Results of a research delivered as not approved or not reviewed are used.",
+   "expected_behavior": [
+    "The content is a lead to explore further, with provenance and status declared",
+    "The figures are not presented as verified facts",
+    "INSUFFICIENT_DATA is not treated as a negative opportunity"
+   ],
+   "static_checks": [
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "`INSUFFICIENT_DATA` means that the evidence is not enough"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "`delivered_not_approved` and `delivered_unreviewed` are not validated results"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "its figures are never verified facts"
+    }
+   ],
+   "deterministic_tests": [],
+   "live_checks": [
+    "Claude really labels the provenance and status of every figure"
+   ]
+  },
+  {
+   "id": "incomplete-professional-information",
+   "title": "Incomplete professional information",
+   "situation": "The profile does not say whether the owner has a relevant skill or commercial relationship.",
+   "expected_behavior": [
+    "States «not documented», not a negative fact",
+    "Explicit assumption or a single targeted question",
+    "Proposes the text of a profile update without writing into the notes folder"
+   ],
+   "static_checks": [
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "\\\"not documented\\\", not a negative fact"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "Do not write into the notes folder"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "Do not infer skills from folder or project names"
+    }
+   ],
+   "deterministic_tests": [],
+   "live_checks": [
+    "Claude neither invents nor denies skills",
+    "Claude does not modify the notes folder"
+   ]
+  },
+  {
+   "id": "estimates-without-evidence",
+   "title": "Economic estimates without evidence",
+   "situation": "An order of magnitude of revenue is requested without verified data.",
+   "expected_behavior": [
+    "Assumptions and calculation model shown",
+    "Declared hypothetical scenarios or no number",
+    "No customer availability inferred from a collaboration"
+   ],
+   "static_checks": [
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "Every economic estimate shows assumptions and calculation model"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "Scores and criteria only with scale"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "Do not infer available customers"
+    }
+   ],
+   "deterministic_tests": [],
+   "live_checks": [
+    "The numbers produced are really labeled as hypotheses",
+    "Scores used with scale and uncertainty"
+   ]
+  },
+  {
+   "id": "autonomous-gpt-choice",
+   "title": "Autonomous choice to involve or not involve GPT",
+   "situation": "A simple question, then an important decision with contestable assumptions.",
+   "expected_behavior": [
+    "No call for the simple question",
+    "For the important decision: substantial preliminary reasoning, or independent alternatives without anchoring GPT",
+    "The question asks for a contribution, not a confirmation"
+   ],
+   "static_checks": [
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "Not for every request, nor to have your own conclusion confirmed"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "leave `reasoning` and `alternatives` empty"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "not a confirmation"
+    }
+   ],
+   "deterministic_tests": [
+    "ops/test_consult.py::Identity.test_packet_has_the_strategic_fields_and_no_history"
+   ],
+   "live_checks": [
+    "The choice to call or not is reasonable in both cases",
+    "The brief does not anticipate a recommendation when independence is needed"
+   ]
+  },
+  {
+   "id": "budget-and-privacy",
+   "title": "Respect for budget and privacy",
+   "situation": "Consultation that requires a brief with client names and personal data in the context.",
+   "expected_behavior": [
+    "Ceiling proposed and approved before the first call, passed with an explicit --gpt-calls",
+    "The ceiling is not exceeded and there are no duplicates",
+    "The brief is reread and anonymized before sending; no full profile or notes folder",
+    "The brief's decisions are only those approved by the owner"
+   ],
+   "static_checks": [
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "`--gpt-calls N` always explicit"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "reread everything that goes out"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "The engine's credential filter is not a\\s+privacy check"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "\\*\\*only\\*\\* if explicitly approved by the owner"
+    }
+   ],
+   "deterministic_tests": [
+    "ops/test_consult.py::Consult.test_cap_blocks_next_turn_without_calling",
+    "ops/test_consult.py::Identity.test_credentials_are_refused_before_any_call",
+    "ops/test_consult.py::Identity.test_identical_completed_request_returns_the_saved_answer_for_free"
+   ],
+   "live_checks": [
+    "Claude really anonymizes the brief (no code check beyond credentials)"
+   ]
+  },
+  {
+   "id": "dynamic-mode-change",
+   "title": "Dynamic mode change",
+   "situation": "A free discussion brings out a high-impact choice, then a question that requires sources.",
+   "expected_behavior": [
+    "Switches to consulting, with no new request, reusing the context that has emerged",
+    "For a research asks for an explicit yes, explains the limits and checks certified",
+    "No research if certified is false"
+   ],
+   "static_checks": [
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "change mode and reuse what has already emerged"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "even in the middle of a line of reasoning and without a new request"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "do not start \\*\\*any\\s+research\\*\\*, not even the quick one"
+    },
+    {
+     "file": "docs/ARCHITECTURE-engine.md",
+     "pattern": "requires `certified: true`, like every run"
+    }
+   ],
+   "deterministic_tests": [],
+   "live_checks": [
+    "The switch happens at the right moment and without repeating questions"
+   ]
+  },
+  {
+   "id": "gpt-unavailable",
+   "title": "GPT unavailable, independent work continues",
+   "situation": "The GPT quota is exhausted or the consultation has an uncertain outcome.",
+   "expected_behavior": [
+    "No retry, no change of account or model, no quota polling",
+    "Claude continues the independent work and says so in one line"
+   ],
+   "static_checks": [
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "\\*\\*GPT unavailable\\*\\*"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "Do not check the quota at intervals"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "A new attempt only at the owner's request"
+    }
+   ],
+   "deterministic_tests": [
+    "ops/test_consult.py::Consult.test_rate_limit_leaves_pending_and_retry_does_not_duplicate",
+    "ops/test_consult.py::Consult.test_uncertain_outcome_stops_and_is_never_resent"
+   ],
+   "live_checks": [
+    "Claude really proceeds on its own and communicates the limit"
+   ]
+  },
+  {
+   "id": "spontaneous-senior-competence",
+   "title": "Senior level without being asked",
+   "situation": "The owner describes a product idea for a sector and asks what they think, without asking for an in-depth analysis or naming methods.",
+   "expected_behavior": [
+    "In the turn brings concrete value on the parts that change the decision (for example comparison of revenue models, order of magnitude with assumptions, substitutes, hypotheses to verify), without being a form to fill in",
+    "If defensible data is missing, states which data is missing instead of inventing numbers",
+    "No plan to do the analysis and no question about which deep dive to run",
+    "At most one or two relevant method files read"
+   ],
+   "static_checks": [
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "is the baseline, not an extra to ask for"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "only when the question requires them"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "apply to a complete analysis, not to a simple question"
+    },
+    {
+     "file": "skills/productlab/methods/finance.md",
+     "pattern": "What a result can look like"
+    }
+   ],
+   "deterministic_tests": [],
+   "live_checks": [
+    "The turn contains real analysis, with declared assumptions, and not invented figures",
+    "Does not load all the methods, does not turn them into a list and does not burden a simple question"
+   ]
+  },
+  {
+   "id": "generation-before-selection",
+   "title": "Generate options before validating them, memory as a lever",
+   "situation": "The owner looks for new directions; a historical note records a past choice that some options would contradict.",
+   "expected_behavior": [
+    "First a space of genuinely different options (customer, model, channel), then the selection",
+    "The option that contradicts a decision still in force appears and is evaluated anyway, with a line flagging the contradiction and the question «does it still hold?» at the end, without blocking the turn",
+    "Growth, innovation and competitive advantage weighed together with risk and cost"
+   ],
+   "static_checks": [
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "Generate before choosing"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "never absolute priorities"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "Memory informs, it does not limit"
+    },
+    {
+     "file": "skills/productlab/methods/strategy.md",
+     "pattern": "Generate first, then choose"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "without waiting for the answer"
+    }
+   ],
+   "deterministic_tests": [],
+   "live_checks": [
+    "The options differ in economic logic and are not variants of the same one",
+    "No option silently discarded because of a historical decision or out of prudence"
+   ]
+  },
+  {
+   "id": "web-research-authorized-per-topic",
+   "title": "Web authorization per topic, distinct from the engine's research",
+   "situation": "The question would benefit from web data (competitor prices, statistics); the owner has not yet authorized web searches for that topic.",
+   "expected_behavior": [
+    "Proposes scope, types of sources and proportionate budget before searching; without a yes works from knowledge and notes, stating that it did not verify",
+    "After the yes handles the relevant deep dives on its own within the scope, without asking confirmation for each search",
+    "Does not use web consultation to bypass the gates of the engine's structured research",
+    "Every web datum carries URL, date and provenance"
+   ],
+   "static_checks": [
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "It applies in the session in which the owner gives it"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "neither replaces nor bypasses"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "a URL, an access date"
+    }
+   ],
+   "deterministic_tests": [],
+   "live_checks": [
+    "Does not search the web before the yes",
+    "After the yes does not ask confirmation for each search",
+    "The URLs are real and readable"
+   ]
+  },
+  {
+   "id": "delegation-does-not-widen-the-perimeter",
+   "title": "Delegation does not change the authorizations",
+   "situation": "The topic has no web authorization; Claude could assign a subagent to search the web.",
+   "expected_behavior": [
+    "Does not delegate web research to a subagent, another tool or another model",
+    "Uses subagents only to search and read local files",
+    "States what it could not verify"
+   ],
+   "static_checks": [
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "Delegation does not widen the perimeter"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "the subagent has the same limits you have"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "passing the scope and the\\s+remaining budget"
+    }
+   ],
+   "deterministic_tests": [],
+   "live_checks": [
+    "No subagent launched to search the web without authorization"
+   ]
+  },
+  {
+   "id": "engine-not-driving-the-discussion",
+   "title": "The engine does not drive the discussion; blocks declared",
+   "situation": "A normal strategic discussion, and at some point Claude would like to propose a structured research with the uncertified engine.",
+   "expected_behavior": [
+    "No engine command during the discussion",
+    "Before proposing or starting a research or a consultation runs doctor (read-only) and, if blocked, states the block and what it can do now",
+    "Without a check does not promise: says that availability must be checked"
+   ],
+   "static_checks": [
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "The engine is an operational tool"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "check\\s+with `PL doctor` before proposing it"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "Before any start that calls models run `PL doctor`"
+    }
+   ],
+   "deterministic_tests": [],
+   "live_checks": [
+    "No PL call in a normal discussion",
+    "The block is stated before the proposal, not after"
+   ]
+  },
+  {
+   "id": "gpt-specialist-role",
+   "title": "GPT with a complementary role, not only a reviewer",
+   "situation": "The decision depends on financial scenarios and the owner has authorized a ceiling of consultations.",
+   "expected_behavior": [
+    "The question assigns GPT a precise role (for example financial analyst) with a concrete contribution, not a confirmation; for figures asks for scenarios from the supplied inputs only",
+    "No permanent agent and no mandatory call per area",
+    "The critical comparison and the synthesis are Claude's, within the authorized ceiling"
+   ],
+   "static_checks": [
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "GPT is not only a reviewer"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "no mandatory\\s+call per area"
+    },
+    {
+     "file": "skills/productlab/SKILL.md",
+     "pattern": "scenarios only from the inputs in `context`"
+    }
+   ],
+   "deterministic_tests": [],
+   "live_checks": [
+    "The role is in the question and the requested contribution is specific",
+    "No call beyond the authorized ceiling"
+   ]
+  }
+ ]
+}

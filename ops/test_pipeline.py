@@ -128,7 +128,9 @@ class Engine(unittest.TestCase):
         def fake_command(provider, model, effort, research=False, output_schema=None):
             role = {'strategy-role': 'strategy', 'research-role': 'execution', 'execution-role': 'execution', 'review-role': 'review'}[
                 Path(output_schema).stem]
-            return [sys.executable, str(self.box / 'cli.py'), role, provider, str(self.box)]
+            # the fake CLI carries the flags that disable tools and web, as the real command does
+            return [sys.executable, str(self.box / 'cli.py'), role, provider, str(self.box),
+                    *(['--tools', ''] if provider == 'claude' else ['-c', 'web_search="disabled"'])]
 
         def page(url):
             text = 'quote of ' + url + ' PAGE-END-' + url
@@ -404,7 +406,7 @@ class BudgetTest(Engine):
 
     def test_call_and_token_budgets_stop_before_the_next_call(self):
         refused = verdict('REVISE', [finding('high', 'mandatory_requirement')])
-        for name, budget, expected in (('poche', {'model_calls': 4}, 'chiamate ai modelli'),
+        for name, budget, expected in (('poche', {'model_calls': 4}, 'esecuzione più revisione'),
                                        ('token', {'total_tokens': 100000}, 'token')):
             (self.box / 'log.jsonl').unlink(missing_ok=True)
             code = self.project(name, 'BRIEF ' + name, **budget)
@@ -414,9 +416,10 @@ class BudgetTest(Engine):
                 usage.start()
                 self.addCleanup(usage.stop)
             result = self.go(project=name, code=code)
-            self.assertEqual(result['status'], 'delivered_not_approved')
+            # a correction that would leave no room for its review is not even started
+            self.assertEqual(result['status'], 'budget_exhausted')  # internal budget: distinct from a quality rejection, resumable after an extension
             self.assertIn(expected, result['reason'])
-            self.assertEqual(len(self.log()), 4 if name == 'poche' else 2)
+            self.assertEqual(len(self.log()), 3 if name == 'poche' else 2)
 
 
 class ProjectTest(Engine):
