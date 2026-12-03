@@ -29,6 +29,15 @@ class MemoryTest(unittest.TestCase):
         for name in LEGACY:
             (self.root / 'memory-export' / name).write_text('LEGACY ' + name)
 
+    def test_english_headings_are_binding_too_and_history_is_not(self):
+        (self.root / 'studio/DECISIONS.md').write_text(
+            '# D\n\n## Architectural decisions\n\n- approved X\n\n## Single-project decisions\n\n- approved Y\n\n'
+            '## History (not binding)\n\n- old Z\n')
+        text = memory.approved_decisions(self.root)
+        self.assertIn('approved X', text)
+        self.assertIn('approved Y', text)
+        self.assertNotIn('old Z', text)
+
     def test_export_uses_real_data_in_alphabetical_order_and_declares_invalid(self):
         profiles.create(self.root, 'zeta-orto', SPEC)
         profiles.create(self.root, 'alfa-orto', SPEC | {'name': 'Primo'})

@@ -70,3 +70,8 @@ First public release. ProductLab is **alpha**; ProductDev Stable is **beta**.
 
 ### Known issues
 - Validated only on synthetic material; macOS only; fixed model identifiers and plan tier; no quota preflight; browser without network isolation. See `docs/limitations.md`.
+
+## 0.3.0 (F4 residual items)
+- `scripts/install_engine.py`: isolated installation (own clone, neutral governance, pin, `doctor` check, optional test workspace with skill `productlab-next`). No model call, never touches `~/.claude` or installed engines.
+- `templates/governance/`: neutral governance files, separate from any personal governance.
+- `memory.py` accepts English or Italian binding-decision headings.

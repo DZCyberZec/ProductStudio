@@ -133,17 +133,4 @@ See `ops/ACQUISITION.md` (Remaining limits, items 0-13). In particular: no revie
 `validate_review` gate is fixed by the pin shared with ProductDev), quality with real models not proven for the new modes,
 compatibility with ProductDev not verified (`ops/SHARED_WITH_PRODUCTDEV.md`).
 
-Note: the engine matches these governance headings and lines **literally, in Italian** (they are written by the owner in `studio/DECISIONS.md`). Translating them breaks the lookup silently; a future version may accept both languages.
-
-## Integrity and pins
-
-| Control | Covers | Fails when |
-|---|---|---|
-| ProductLab pin (`ops/installation.json`, checked against the git commit) | engine code, tests, skill, schemas | a listed file differs from the pinned commit: no run, no consultation |
-| `ACQUISITION_LOCK` (`ops/sources.py`) | acquisition subsystem, consult, memory, modules, the integrity module and data, scenario files and their tests | `doctor` reports the pin as not verified |
-| ProductDev pin (`dev/pin.json`) | the shared core files, `dev/`, the ProductDev skill | ProductDev refuses to run |
-| `ops/integrity.json` (informational, `doctor` field `integrity`) | the four methodology files; the shared core and `review_accepts` as they were when the components were joined | reported only, never blocks |
-
-`python3 scripts/regen_pins.py --check` lists stale derived hashes; without `--check` it rewrites them (lock, pin manifest, ProductDev pin,
-methods). It is bookkeeping, not certification: it runs no test and writes no evidence. Without `--accept-core-change` the script refuses to rewrite anything when a shared core file or `review_accepts` differs from `ops/integrity.json`, so
-that ProductDev is never affected by accident. `tests/test_pins_current.py` fails when a hash is stale.
+Note: the engine matches the governance headings literally. `memory.py` accepts both `## Architectural decisions` / `## Single-project decisions` and the Italian `## Decisioni architetturali` / `## Decisioni di singoli progetti`. Only the legacy fixture path of `runner.py` still looks for the Italian line `- ProjectAlpha è il primo candidato` and the Italian `## Proposte operative`; it serves the synthetic acceptance proofs, not consultations.

@@ -49,12 +49,12 @@ ACQUISITION_LOCK = {
     "measure_prompts.py": "fe2e1186e25fa6ee3d2eca6034a6bacfb129893edebe185e786d042ac583c770",
     "integrity.py": "f57b9caa19f919a32cfe7ea3802038fd8ace61b318b549980f693b5cfb3b68ed",
     "test_integrity.py": "aed788044edcc5549852f9d24b87c8658cbcc73ff8b32adecfc137a1c208aeb5",
-    "memory.py": "aee92b23f2a3224da52c73dcefe3a4549f9f4c3a604235c9bd0d9b6f7326493a",
+    "memory.py": "8ae11894b837884f61fc6c38fb4a27cbdae16f962da4946921c9baa8a094b0e9",
     "schemas/consult-role.json": "a5c51fddd58ebeb345d3bc431c679bf5c8956548599cca47586c68acf5b7a915",
     "test_budget.py": "feaa81fdd4d0bbb6611e8dfd6212ccc5c68fc963a5d34de4adc92ec175af7f01",
     "test_autonomy.py": "ccba09daeb69006bc28c6bc2d8052f96ce4a3ff79b6941dea3589bac812046a6",
     "test_consult.py": "9602cd535b44f5411f90f9dd169105b05a0ed1c69789accd91d046e0af0a9d6c",
-    "test_memory.py": "8dcabdd0ffa57ac4fe0fa466877205dc23baff044a5f22c3bc73ed91ac0de054",
+    "test_memory.py": "a14f46e48365abbadf89fdb77bc14f78fec0b2852c5f425cf5b9391ed2756847",
 }
 SOURCE_FIELDS = {"url", "quote", "claim", "territory", "source_type"}
 OPTIONAL_SOURCE_FIELDS = {"evidence_id"}

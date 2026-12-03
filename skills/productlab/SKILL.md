@@ -147,8 +147,8 @@ Relevance is decided by the question, not by the name of the workspace or folder
 When the answer depends on the owner's context, once per topic (then reuse what you have):
 1. **Rules**, from the engine (`$ENGINE`, even if the workspace has others): the owner's governance files, when present
    (`AGENTS.md`, `studio/OWNER.md`, `studio/STRATEGY.md`; a fresh copy has none: `tests/governance/` shows the expected shape). From
-   `studio/DECISIONS.md` only the sections `## Decisioni architetturali` and `## Decisioni di singoli progetti` relevant to the topic
-   (the engine matches these two headings literally, in Italian).
+   `studio/DECISIONS.md` only the sections `## Architectural decisions` and `## Single-project decisions` (or the Italian
+   `## Decisioni architetturali` and `## Decisioni di singoli progetti`) relevant to the topic; the engine matches these headings literally.
 2. **Profile**: only if the answer depends on the owner's skills, resources or preferences. The owner's notes folder, if configured via
    `PRODUCTSTUDIO_NOTES_DIR` (read-only, optional, never normative): read the profile note in full (it is short; do not truncate it).
 3. **Index**: the index note of the same notes folder, to find the relevant notes by what the question is about; read in full

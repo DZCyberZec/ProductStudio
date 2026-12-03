@@ -10,7 +10,9 @@ import research
 import runner
 from gates import GateError
 
-BINDING = ('## Decisioni architetturali', '## Decisioni di singoli progetti')
+# Headings are matched literally, in Italian or English.
+BINDING = ('## Decisioni architetturali', '## Decisioni di singoli progetti',
+           '## Architectural decisions', '## Single-project decisions')
 NOTE = 'Vista derivata, non governa i gate, non viene importata nelle regole.'
 
 
