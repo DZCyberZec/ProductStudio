@@ -33,6 +33,20 @@ class Integrity(unittest.TestCase):
             report = integrity.report()
         self.assertEqual((report['methods_ok'], report['core_ok']), (False, False))
 
+    def test_valid_json_with_the_wrong_shape_does_not_crash_the_report(self):
+        for shape in ({}, [], {'methods': [], 'core': {}, 'review_accepts_sha256': 'x'}):
+            with self.subTest(shape=shape), patch.object(integrity.json, 'loads', return_value=shape):
+                report = integrity.report()
+            self.assertEqual((report['methods_ok'], report['core_ok']), (False, False))
+
+    def test_a_method_added_or_removed_is_reported(self):
+        names = integrity.methods()
+        with patch.object(integrity, 'methods', return_value=names + ['skills/productlab/methods/new.md']), \
+                patch.object(integrity, 'sha', lambda p: 'x'):
+            self.assertIn('method: skills/productlab/methods/new.md', integrity.report()['changed'])
+        with patch.object(integrity, 'methods', return_value=names[1:]):
+            self.assertIn('method: ' + names[0], integrity.report()['changed'])
+
     def test_every_method_file_is_recorded(self):
         recorded = json.loads(integrity.DATA.read_text())['methods']
         self.assertEqual(sorted(recorded), integrity.methods())

@@ -1,7 +1,8 @@
-"""A copy of the tree in a temporary folder, with a scrubbed environment and a temporary HOME, installs, reports its status
-and never touches or names the real home folder. No model call, no network."""
+"""A copy of the tree in a temporary folder, with a temporary HOME, installs, reports its status and names no real home folder
+in what it prints. No model call, no network."""
 import json
 import os
+import pwd
 import shutil
 import subprocess
 import sys
@@ -41,8 +42,10 @@ class CleanInstall(unittest.TestCase):
         dev = self.run_cmd(sys.executable, 'dev/productdev.py', 'doctor')
         self.assertEqual(dev.returncode, 0, dev.stderr)
         self.assertTrue(json.loads(dev.stdout)['pin_ok'])
-        real_home = str(Path.home())
-        self.assertNotIn(real_home, lab.stdout + dev.stdout + done.stdout)
+        real_home = pwd.getpwuid(os.getuid()).pw_dir  # not Path.home(): that would follow a HOME set by the caller
+        self.assertNotEqual(real_home, str(self.home))
+        for output in (lab, dev, done):
+            self.assertNotIn(real_home, output.stdout + output.stderr)
         self.assertEqual(self.run_cmd('sh', 'scripts/uninstall.sh').returncode, 0)
         self.assertEqual(list(self.skills.iterdir()), [])
 

@@ -1,6 +1,6 @@
 # Configuration
 
-Everything below exists in the code of v0.1.0. There is no general-purpose configuration file: most limits are constants in the source, and changing a pinned file invalidates the certification of the engine that pins it (see [limitations.md](limitations.md)).
+Everything below exists in the code of this tree. There is no general-purpose configuration file: most limits are constants in the source, and changing a pinned file invalidates the certification of the engine that pins it (see [limitations.md](limitations.md)).
 
 ## Environment variables
 

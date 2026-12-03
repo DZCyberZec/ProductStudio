@@ -50,12 +50,17 @@ def plan(accept_core):
         data['core'] = {n: sha(n) for n in integrity.CORE_FILES}
         data['review_accepts_sha256'] = integrity.review_accepts_sha()
     out[data_path] = dump(data)
+    PENDING['ops/integrity.json'] = out[data_path]  # the lock covers it
     sources = ROOT / 'ops/sources.py'
     out[sources] = lock_text(sources.read_text())
     PENDING['ops/sources.py'] = out[sources]  # later hashes depend on it
     pin_path = ROOT / 'ops/installation.json'
     pin = json.loads(pin_path.read_text())
-    pin['manifest'] = {n: sha(n) for n in gates.CANONICAL_FILES[2:] if (ROOT / n).exists()}
+    names = [n for n in ('AGENTS.md', 'CLAUDE.md') if (ROOT / n).exists()]  # as gates.baseline(); a fresh copy has none
+    names += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT / 'studio').glob('*')) if p.is_file()]
+    names += [n for n in gates.FIXTURE_BRIEFS if (ROOT / n).exists()]
+    names += [n for n in gates.CANONICAL_FILES[2:] if (ROOT / n).exists()]
+    pin['manifest'] = {n: sha(n) for n in names}
     out[pin_path] = dump(pin)
     import productdev
     dev_path = ROOT / 'dev/pin.json'
@@ -67,6 +72,11 @@ def plan(accept_core):
 
 def main(argv):
     check = '--check' in argv
+    drift = integrity.report()['changed']
+    if any(c.startswith('core:') for c in drift) and '--accept-core-change' not in argv:
+        print('refused: the shared core differs from ops/integrity.json (' + ', '.join(c for c in drift if c.startswith('core:'))
+              + '). If this is deliberate, run the tests and repeat with --accept-core-change.')
+        return 2
     new = plan('--accept-core-change' in argv)
     stale = [str(p.relative_to(ROOT)) for p, text in new.items() if p.read_text() != text]
     if not check:

@@ -21,7 +21,7 @@ def sha(path):
 
 
 def methods():
-    return sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / 'skills/productlab/methods').glob('*.md'))
+    return sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / 'skills/productlab/methods').rglob('*') if p.is_file())
 
 
 def review_accepts_sha(root=ROOT):
@@ -41,11 +41,11 @@ def report():
     try:
         recorded = json.loads(DATA.read_text())
         now = current()
-    except (OSError, ValueError, StopIteration, KeyError) as error:
-        return {'methods_ok': False, 'core_ok': False, 'changed': ['integrity data unreadable: ' + str(error)]}
-    changed = [f'method: {n}' for n in sorted(set(now['methods']) | set(recorded['methods']))
-               if now['methods'].get(n) != recorded['methods'].get(n)]
-    core = [f'core: {n}' for n in CORE_FILES if now['core'][n] != recorded['core'].get(n)]
-    if now['review_accepts_sha256'] != recorded['review_accepts_sha256']:
-        core.append('core: runner.review_accepts')
+        changed = [f'method: {n}' for n in sorted(set(now['methods']) | set(recorded['methods']))
+                   if now['methods'].get(n) != recorded['methods'].get(n)]
+        core = [f'core: {n}' for n in CORE_FILES if now['core'][n] != recorded['core'].get(n)]
+        if now['review_accepts_sha256'] != recorded['review_accepts_sha256']:
+            core.append('core: runner.review_accepts')
+    except (OSError, ValueError, StopIteration, KeyError, TypeError, AttributeError, SyntaxError) as error:
+        return {'methods_ok': False, 'core_ok': False, 'changed': ['integrity data or core unreadable: ' + repr(error)]}
     return {'methods_ok': not changed, 'core_ok': not core, 'changed': changed + core}
