@@ -12,6 +12,13 @@ Work towards 0.3.0 (technical consolidation of ProductLab and ProductDev; not re
 - Acceptance scenarios (documentary checks only; live behaviour is not verified) and engine documents (`docs/ARCHITECTURE-engine.md`, `docs/ACQUISITION.md`).
 - Synthetic test fixtures replace the private captured data.
 
+### Added (F3, core reconciliation)
+- `ops/integrity.py` and `scripts/regen_pins.py`: a report on the four methodology files and the shared core (`doctor` field `integrity`), and one command that regenerates every derived hash in the right order. Bookkeeping, not certification.
+- ProductDev pin regenerated for the single shared-core change (`ops/runner.py`, fixture functions only); `review_accepts` and the other five core files are unchanged.
+
+### Added (F4, portability check)
+- `tests/test_clean_install.py`: install, status and uninstall from a temporary copy with a scrubbed environment.
+
 ### Known limits
 - Technical tests only. No professional-quality validation, no certification of the combined tree (`certified` is false by design).
 

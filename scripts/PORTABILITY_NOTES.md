@@ -56,3 +56,15 @@ the names are kept because `dev/core.py` imports `ops/` and the pins hash these 
   manifest and is skipped when the governance files are absent. No check was weakened.
 - Not verified: any real call to `codex`/`claude`, the Orca integration, AliasMode, Linux or Windows,
   Python below 3.11.
+
+## Consolidated tree (0.3.0 development)
+
+- ProductLab and ProductDev now live in one tree with one copy of the shared core. `tests/test_clean_install.py` copies the tree to a
+  temporary folder with a scrubbed environment and a temporary `HOME`, installs the skills (including `methods/`), runs both
+  `doctor` commands and uninstalls, and checks that the real home folder is never named. It does not prove anything about Linux,
+  Windows, Orca, the CLIs or the sandbox.
+- `scripts/regen_pins.py` replaces the manual pin regeneration (see `docs/configuration.md`). It is bookkeeping, not certification.
+- Not changed on purpose: the Orca requirement for `start`, `resume` and consultations, the fixed models, `PERMISSION_ARGS` in
+  `ops/bridge.py` (a shared core file; changing it would need `--accept-core-change` and a test on every platform it claims), and the
+  governance files expected at the engine root. A usable ProductLab install therefore still needs the owner's own governance files,
+  a git commit that contains them, a pin made from that commit and an acceptance run: the procedure is not automated yet.
