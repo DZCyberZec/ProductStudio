@@ -1,6 +1,6 @@
 # ProductStudio documentation
 
-ProductStudio is an open source project by [CyberZec](https://cyberzec.it), licensed under Apache-2.0. This is the documentation of the **Stable** release (v0.1.0). The experimental level L is documented on the `experimental` branch only.
+ProductStudio is an open source project by [CyberZec](https://cyberzec.it), licensed under Apache-2.0. This is the documentation of **v0.3.0-alpha.1** (ProductLab alpha with the strategic consultant skill; ProductDev Stable levels S and M unchanged). The experimental level L is documented on the `experimental` branch only.
 
 | Topic | Page |
 |---|---|

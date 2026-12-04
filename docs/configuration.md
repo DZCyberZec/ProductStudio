@@ -80,6 +80,6 @@ The sandbox opens only the toolchain folders listed in `safety.HOME_TOOLCHAINS` 
 | `ops/installation.json` | Pin of the ProductLab files (commit and SHA-256 manifest) |
 | `ops/compatibility.json` | Hashes accepted for replay of earlier receipts |
 | `dev/pin.json` | Pin of the ProductDev files and the core files it uses |
-| `ops/integrity.json` | Informational hashes of the four methodology files and of the shared core; `doctor` reports differences under `integrity` |
+| `ops/integrity.json` | Informational hashes of the six methodology files, the engine procedure file (`operations.md`) and the shared core; `doctor` reports differences under `integrity` |
 
 After deliberately modifying a pinned file, run `tests/run_all.sh`, then `python3 scripts/regen_pins.py` (it rewrites the acquisition lock, the ProductLab pin manifest, the ProductDev pin and the methods hashes in the right order; `--check` only lists what is stale). This is bookkeeping, not certification. Changing the shared core on purpose needs `--accept-core-change`. ProductLab needs its own re-certification, which consumes quota.

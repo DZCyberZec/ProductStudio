@@ -4,7 +4,16 @@
 
 ProductLab runs verified market and strategy research. It is **not** a tool for writing software and it is not for quick lookups: a run takes tens of minutes and consumes subscription quota.
 
-## Pipeline
+## Strategic consulting (the usual way to use it)
+
+Most of the time ProductLab is a conversation, not a pipeline. The skill (`skills/productlab/SKILL.md`) sets the identity, the standards of a good contribution, how the owner's notes may be used, when web research and GPT are allowed, and what needs an explicit yes. Craft notes are read when relevant: `methods/strategy.md`, `market-intelligence.md`, `marketing-sales.md`, `finance.md`, `channels.md`, `customer-behavior.md`. Procedures for the engine (a GPT consultation, status, structured research, resuming) are in `skills/productlab/operations.md`, read only when the engine is used.
+
+- **Memory is optional and bounded.** A new exploration needs no notes; at most the owner's profile when skills and resources matter. Earlier shortlists, evaluations and conclusions are read only when the owner asks for continuity or there is a stated concrete reason.
+- **GPT is a colleague, not a step.** No mandatory call; a ceiling is proposed at the first consultation and needs the owner's yes. Consultations go through the engine, with receipts and a call budget, on the owner's subscription.
+- **Research** done inside the conversation is informational and authorized per topic; the structured pipeline below is separate, needs certification and is never imitated.
+- **What is not shown.** Offline tests check the documents, the wiring and the engine's gates, not the quality of the advice. See [evaluation/FINDINGS-run2.md](evaluation/FINDINGS-run2.md) for what was observed and its limits.
+
+## Structured research pipeline
 
 1. **Briefing.** You and Claude agree the request, 1 to 8 verifiable criteria, the scope and a budget. `productlab.py new <id> --spec briefing.json` writes an isolated project (`projects/<id>/profile.json` and `BRIEF.md`). A project is never overwritten; a different size of request means a new project.
 2. **Confirmation.** `productlab.py show <id>` prints the briefing and a `confirm_code` derived from the project files. Starting requires that code, so a briefing that changed after your approval cannot start.

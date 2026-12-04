@@ -5,15 +5,30 @@
 ![Status: alpha / beta](https://img.shields.io/badge/status-alpha%20%2F%20beta-orange)
 ![Platform: macOS only verified](https://img.shields.io/badge/platform-macOS%20verified-lightgrey)
 
-**An AI-powered product development studio combining Claude Code and OpenAI Codex for market research, product strategy, multi-agent software development and independent quality assurance.**
+**A strategic and entrepreneurial consultant (ProductLab) and a product-development team (ProductDev), both built on Claude Code and OpenAI Codex CLI and run through the subscriptions you already have.**
 
-ProductStudio is an open source project by [CyberZec](https://cyberzec.it), licensed under Apache-2.0. It is pre-1.0 software: ProductLab is **alpha** and ProductDev Stable is **beta**. The experimental level L is a preview that **did not pass its live test**. Read the [limitations](docs/limitations.md) before relying on any part of it.
+ProductStudio is an open source project by [CyberZec](https://cyberzec.it), licensed under Apache-2.0. It is pre-1.0 software; this is **v0.3.0-alpha.1**. ProductLab is **alpha** and has not been professionally validated; ProductDev Stable is **beta**. The experimental level L is a preview that **did not pass its live test**. Read the [limitations](docs/limitations.md) before relying on any part of it.
 
 > Independent project. Not affiliated with, endorsed by or sponsored by OpenAI, Anthropic or Orca. Claude and Claude Code are trademarks of Anthropic; OpenAI, ChatGPT and Codex are trademarks of OpenAI. ProductStudio drives their official command-line tools with your own subscriptions and does not bundle them.
 
 ## Contents
 
-[The problem](#the-problem) · [Not a prompt collection](#how-this-differs-from-a-collection-of-prompts) · [Architecture](#architecture) · [ProductLab](#productlab) · [ProductDev](#productdev) · [Orchestration diagram](#orchestration) · [Examples](#usage-examples) · [Quick start](#quick-start) · [Prerequisites](#prerequisites) · [Installation](#installation) · [Models and backends](#models-and-backends) · [Quality profiles](#quality-profiles-fast-balanced-strict) · [Quota and budget](#quotas-and-budgets) · [Security](#security-and-privacy) · [Feature status](#feature-status) · [Limitations](#known-limitations) · [Roadmap](#roadmap) · [Contributing](#contributing) · [License](#license)
+[What it is](#what-it-is) · [The problem](#the-problem) · [Not a prompt collection](#how-this-differs-from-a-collection-of-prompts) · [Architecture](#architecture) · [ProductLab](#productlab) · [ProductDev](#productdev) · [Orchestration diagram](#orchestration) · [Examples](#usage-examples) · [Quick start](#quick-start) · [Prerequisites](#prerequisites) · [Installation](#installation) · [Models and backends](#models-and-backends) · [Quality profiles](#quality-profiles-fast-balanced-strict) · [Quota and budget](#quotas-and-budgets) · [Security](#security-and-privacy) · [Feature status](#feature-status) · [Limitations](#known-limitations) · [Roadmap](#roadmap) · [Contributing](#contributing) · [License](#license)
+
+## What it is
+
+- **ProductLab** is a senior strategic and entrepreneurial consultant for a business owner. It brings professional competence in strategy, marketing and sales, market intelligence, business economics, distribution channels and customer behavior, and works in an ordinary conversation: it explores directions, develops them (buyers, motivations, offer, distribution, advantages, growth, economics), challenges its own assumptions and says what it does not know. Claude Code leads; Codex CLI (GPT) is an independent specialist colleague it can bring in, in any phase, when that improves the result.
+- **ProductDev** remains the component for product design, software development and independent review. It is separate: strategic consulting and software development are different jobs and different skills.
+
+What sets it apart, as designed (see [Feature status](#feature-status) for what is and is not verified):
+
+- **Collaboration between models** through your existing subscriptions (Claude and ChatGPT sign-ins). No paid API is required, and paid-API variables are removed from child processes.
+- **Independent specialist consultations**: GPT answers a question without seeing your thesis, takes a role (entrepreneur, marketing, finance, critic) or contests a conclusion; there is no mandatory call and no fixed sequence.
+- **Modular skills**: a short core skill (identity, standards, memory, authorizations) plus six craft notes and an engine procedure file read only when needed.
+- **Optional memory**: the skill can use your own notes folder, but a new exploration does not start from earlier conclusions; history is read only when you ask for continuity.
+- **Authorizations and budgets**: web research, GPT calls, spending and external actions need your explicit yes, with ceilings that are limits, not targets.
+- **Informational research** inside the conversation, with sources opened and read, claims traceable and gaps stated; separate from the gated, structured research pipeline.
+- **Portable installation**: an isolated installer creates an engine copy and a test workspace without touching your Claude or Codex configuration.
 
 ## The problem
 
@@ -44,6 +59,12 @@ It is also not an autonomous agent platform. The owner stays in the loop: nothin
 Details: [docs/architecture.md](docs/architecture.md).
 
 ## ProductLab
+
+**Consultation first.** Most use is a conversation: `/productlab` and a question about an opportunity, a market or a business choice. The skill (`skills/productlab/SKILL.md`) is deliberately short; craft notes in `skills/productlab/methods/` (strategy, market intelligence, marketing and sales, finance, channels, customer behavior) are read when the question touches them, and `operations.md` only when the engine is used (GPT consultation, status, structured research). Credits to the open-source projects whose ideas informed the methods are in [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md); no code or text was copied from them.
+
+**What was observed, and what was not.** In a small internal comparison (one answer per variant, blind-scored) the current skill did better than Claude without it, and the difference from the previous skill version was small. One case with web research and two GPT consultations was run and read by its author only. This is not a validation: see [docs/evaluation/FINDINGS-run2.md](docs/evaluation/FINDINGS-run2.md).
+
+**Structured research (alpha, not certified).** The gated pipeline below is separate from the conversation.
 
 **Release limitation.** In this public release the ProductLab research runner (`start` and `resume`) cannot be started from a fresh checkout: it expects the governance files and the acceptance evidence of the private installation it was extracted from, and an Orca terminal, and there is no public re-certification procedure yet. `doctor`, `list`, `new`, `show` and `status` work, and the core it shares with ProductDev (CLI adapter, gates, source checks, profiles) is covered by the deterministic tests.
 
@@ -148,6 +169,22 @@ See [docs/configuration.md](docs/configuration.md) and [docs/checkpoints.md](doc
 No telemetry and no server. Models run through official CLIs with tools off or read-only, paid-API variables removed, tests in a macOS sandbox, a secret scan that refuses the whole packet, sensitive file names refused, web pages and repository content treated as data. Known gaps include no network isolation in the browser and a pattern-only secret scan. See [docs/security.md](docs/security.md) and [SECURITY.md](SECURITY.md).
 
 ## Feature status
+
+**v0.3.0-alpha.1, by status.**
+
+| Capability | Status |
+|---|---|
+| ProductLab strategic conversation (skill, six craft notes, optional memory rule) | **Available, alpha.** Not professionally validated; offline tests check documents and wiring, not the quality of answers |
+| GPT consultations from ProductLab (briefs, receipts, budgets) | **Available, alpha.** Needs a clean pin and an Orca terminal; exercised live on a few synthetic and internal cases only |
+| Isolated installer and test workspace | **Available**, offline-tested; the engine copy it creates reports `certified: false` |
+| Informational web research inside the conversation | **Experimental.** Depends on the model following the skill; no mechanical check |
+| ProductLab structured research (`start`, `resume`) | **Not certified.** Cannot start from a fresh checkout; needs the owner's own acceptance run |
+| Evaluation material (rubric, briefs, transcript metrics) | **Available**; the comparison so far is small and internal |
+| ProductDev levels S and M | **Beta**, unchanged in this release |
+| ProductDev level L, multi-agent profiles | **Experimental**, on the `experimental` branch; level L did not pass its live test |
+| Linux and Windows | **Not verified** |
+
+The table below is the earlier per-release breakdown for ProductLab's pipeline and ProductDev.
 
 | Feature | Stable v0.1.0 | Experimental v0.2.0-experimental.1 | Maturity |
 |---|---|---|---|

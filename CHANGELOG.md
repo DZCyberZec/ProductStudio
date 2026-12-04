@@ -2,9 +2,9 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The project is pre-1.0: interfaces can change between minor versions. Versions follow [Semantic Versioning](https://semver.org/) with that caveat.
 
-## [Unreleased]
+## [0.3.0-alpha.1] - unreleased
 
-Work towards 0.3.0 (technical consolidation of ProductLab and ProductDev; not released, not professionally validated).
+Technical consolidation of ProductLab and ProductDev plus the ProductLab strategic-consultant skill. Alpha; not professionally validated; structured research not certified.
 
 ### Changed (ProductLab essential skill, candidate cf44df9)
 - `SKILL.md` reduced to identity, standards, memory, GPT, research and authorizations; engine procedures moved to `skills/productlab/operations.md`; new bounded memory rule; installer writes a scoped `CLAUDE.md` in the test workspace.

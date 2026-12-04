@@ -16,6 +16,7 @@ Stated plainly so you can decide whether the project fits your use. Items are fa
 ## ProductLab (alpha)
 
 - Not a software-writing tool; no development phase.
+- **The consultant skill is not professionally validated.** Offline tests do not measure answer quality; the live comparison was small, internal and partly read by its author. Whether the memory rule alone holds against a global "read the notes index first" instruction was not tested.
 - The first real research run was not accepted by the gate and is kept as history. Capabilities such as technical research, software design and implementation are listed as not demonstrated.
 - Only HTML and plain text sources pass the independent check; JSON APIs are rejected and some sites answer 403.
 - A verified source proves reachability and the presence of a quotation, not truth.
